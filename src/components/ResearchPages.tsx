@@ -144,32 +144,7 @@ export function EventList({ items }: { items: typeof EVENTS }) {
   )
 }
 
-export function EventsPage() {
-  const sections = latestBrief.sections ?? []
-  return (
-    <section>
-      <h1>新闻与事件</h1>
-      <p className="note">标题直接打开来源网页。没有单独网页的，打开晨报原文。</p>
-      <div className="event-list">
-        {sections.map((section) => (
-          <article key={section.title} className="event">
-            <h3>
-              {section.source ? (
-                <a href={section.source} target="_blank" rel="noopener noreferrer">
-                  {section.title}
-                </a>
-              ) : (
-                <a href={hashHref(briefPath(latestBrief))}>{section.title}</a>
-              )}
-            </h3>
-            <p>{section.body}</p>
-            <p className="meta">{section.source ? sourceLabel(section.source) : '这篇没有单独网页，打开晨报'}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  )
-}
+export { NewsEdition as EventsPage } from './NewsEdition'
 
 export function IndustryPage({ name }: { name: string }) {
   const industries = formalIndustryList()
@@ -623,3 +598,4 @@ export function DemoStock({ name }: { name: string }) {
 export function BriefLayout({ report }: { report: Brief }) {
   return <BriefView report={report} />
 }
+

@@ -1,26 +1,56 @@
-import { useEffect, useMemo, useState } from 'react'
-import { BriefView } from './components/BriefView'
-import { PulseChart } from './components/PulseChart'
+import { useEffect, useState } from 'react'
 import { ToolsDrawer } from './components/ToolsDrawer'
+import {
+  Archive,
+  BriefLayout,
+  DemoPulse,
+  DemoStock,
+  EventsPage,
+  IndustryPage,
+  Overview,
+  StockPage,
+  WatchPage,
+} from './components/ResearchPages'
 import { briefPath, briefs, findBrief } from './data/briefs'
-import { CLUES, INDUSTRIES, NAV, NEWS, PULSE_NAMES, hashHref, sampleSeries } from './data/pulse'
+import { DEMO_INDUSTRIES, ashareMentions, usMentions } from './research/catalog'
+import { hashHref } from './data/pulse'
+import type { Brief } from './types'
 
 const DISCLAIMER = '本晨报仅作公开市场数据整理与研究方法演示，不构成任何证券投资建议'
 
+const NAV = [
+  ['市场总览', '市场总览'],
+  ['行业研究', '行业研究'],
+  ['股票观察名单', '股票观察名单'],
+  ['个股研究', '个股研究'],
+  ['新闻与事件', '新闻与事件'],
+  ['研究记录', '研究记录'],
+] as const
+
 function readRoute(): string {
   const hash = location.hash.slice(1)
-  return hash ? decodeURIComponent(hash) : NAV[0]
+  return hash ? decodeURIComponent(hash) : '市场总览'
+}
+
+function resolve(route: string): { page: string; extra: string; brief?: Brief } {
+  if (route === '晨报总览' || route === '市场总览') return { page: '市场总览', extra: '' }
+  if (route === '全球新闻' || route === '新闻与事件') return { page: '新闻与事件', extra: '' }
+  if (route === '历史简报' || route === '研究记录') return { page: '研究记录', extra: '' }
+  if (route === '行业研究') return { page: '行业研究', extra: DEMO_INDUSTRIES[0] }
+  if (route.startsWith('行业/')) return { page: '行业研究', extra: route.slice(3) }
+  if (route === '股票观察名单') return { page: '股票观察名单', extra: '' }
+  if (route === '个股研究') return { page: '个股研究', extra: ashareMentions()[0]?.symbol ?? '' }
+  if (route.startsWith('股票/')) return { page: '个股研究', extra: route.slice(3) }
+  if (route === '市场行情') return { page: '市场行情', extra: '' }
+  if (route.includes('样本 ')) return { page: '演示个股', extra: route }
+  const brief = findBrief(route)
+  if (brief) return { page: '晨报', extra: route, brief }
+  return { page: '市场总览', extra: '' }
 }
 
 export function App() {
   const [route, setRoute] = useState(readRoute)
-  const [pulseIndex, setPulseIndex] = useState(0)
-  const [days, setDays] = useState(30)
-  const [industry, setIndustry] = useState(0)
-  const [query, setQuery] = useState('')
-  const [cardView, setCardView] = useState(false)
-  const [descending, setDescending] = useState(false)
-  const [years, setYears] = useState(3)
+  const [search, setSearch] = useState('')
 
   useEffect(() => {
     const onHash = () => {
@@ -31,212 +61,80 @@ export function App() {
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
-  const report = findBrief(route)
-  const morning = route === NAV[0] || route === '2026-12-02' || Boolean(report && route === briefPath(report))
-  const companies = useMemo(() => {
-    const list = Array.from({ length: 10 }, (_, index) => `${INDUSTRIES[industry]}样本 ${String(index + 1).padStart(2, '0')}`).filter(
-      (name) => name.includes(query),
-    )
-    if (descending) list.reverse()
-    return list
-  }, [industry, query, descending])
-
-  const pulseNames = morning ? PULSE_NAMES.slice(0, 4) : PULSE_NAMES
+  const view = resolve(route)
+  const brief = view.brief
+  const symbols = [...ashareMentions(), ...usMentions()]
 
   return (
     <>
       <header>
-        <b>▥　StockResearch</b>
-        <span>股票研究简报</span>
+        <a className="brand" href={hashHref('市场总览')}>
+          StockResearch
+        </a>
         <nav>
-          {NAV.map((item) => {
-            const active = item === route || (item === NAV[0] && morning && route !== '历史简报')
+          {NAV.map(([label, target]) => {
+            const current = view.page === '晨报' ? '研究记录' : view.page === '演示个股' ? '行业研究' : view.page
             return (
-              <a key={item} className={active ? 'active' : ''} href={hashHref(item)}>
-                {item}
+              <a key={label} className={current === label ? 'active' : ''} href={hashHref(target)}>
+                {label}
               </a>
             )
           })}
         </nav>
+        <form
+          className="top-search"
+          onSubmit={(event) => {
+            event.preventDefault()
+            const text = search.trim().toLowerCase()
+            const hit = symbols.find((item) => item.symbol.toLowerCase() === text || item.name.toLowerCase() === text || item.name.includes(search.trim()))
+            location.hash = encodeURIComponent(hit ? `股票/${hit.symbol}` : '股票观察名单')
+          }}
+        >
+          <input
+            aria-label="搜索股票"
+            list="symbol-list"
+            placeholder="搜索名称或代码"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+          />
+          <datalist id="symbol-list">
+            {symbols.map((item) => (
+              <option key={item.symbol} value={item.symbol}>
+                {item.name}
+              </option>
+            ))}
+          </datalist>
+        </form>
+        <span className="data-status">非实时 · 2026-12-01 收盘</span>
         <select
           className="rev-select"
           aria-label="晨报日期与修订"
-          value={report ? briefPath(report) : ''}
+          value={brief ? briefPath(brief) : ''}
           onChange={(event) => {
             if (event.target.value) location.hash = encodeURIComponent(event.target.value)
           }}
         >
           <option value="" disabled>
-            选择修订
+            晨报修订
           </option>
-          {briefs.map((brief) => (
-            <option key={brief.id} value={briefPath(brief)}>
-              {brief.date} r{brief.revision}
+          {briefs.map((item) => (
+            <option key={item.id} value={briefPath(item)}>
+              {item.date} r{item.revision}
             </option>
           ))}
         </select>
         <ToolsDrawer />
       </header>
       <main>
-        <div className="hero">
-          <small>STOCKRESEARCH　/　研究简报</small>
-          <h1>{morning ? '市场研究晨报' : route}</h1>
-          <p>{report ? `${report.date} · r${report.revision} · 盘前晨报` : '2026 年 12 月 02 日　·　北京时间　·　示例版'}</p>
-        </div>
-        {report && morning && (
-          <div className="layout">
-            <BriefView report={report} />
-            <aside>
-              <h2>晨报修订</h2>
-              <div className="rev-switch">
-                {briefs.map((brief) => (
-                  <a key={brief.id} className={brief.id === report.id ? 'active' : ''} href={hashHref(briefPath(brief))}>
-                    {brief.date} · r{brief.revision}
-                  </a>
-                ))}
-              </div>
-              <h2>今日研究线索</h2>
-              {CLUES.map((clue) => (
-                <p key={clue}>{clue}</p>
-              ))}
-              <a href={hashHref('行业研究')}>查看行业观察名单 ›</a>
-            </aside>
-          </div>
-        )}
-        {(route === '市场行情' || (morning && !report)) && (
-          <section>
-            <div className="sectionhead">
-              <h2>市场脉搏</h2>
-              <small>模拟收盘数据</small>
-            </div>
-            <div className="tiles">
-              {pulseNames.map((name, index) => {
-                const series = sampleSeries(index)
-                const change = (series[89] / series[88] - 1) * 100
-                return (
-                  <button
-                    key={name}
-                    type="button"
-                    className={`tile${pulseIndex === index ? ' selected' : ''}`}
-                    onClick={() => setPulseIndex(index)}
-                  >
-                    {name}
-                    <strong>{series[89].toLocaleString()}</strong>
-                    <em className={change < 0 ? 'down' : ''}>
-                      {change >= 0 ? '+' : ''}
-                      {change.toFixed(2)}%
-                    </em>
-                  </button>
-                )
-              })}
-            </div>
-            <div className="panel">
-              <div className="sectionhead">
-                <h3>{PULSE_NAMES[pulseIndex]}走势</h3>
-                <select aria-label="趋势区间" value={days} onChange={(event) => setDays(Number(event.target.value))}>
-                  {[10, 30, 90].map((option) => (
-                    <option key={option} value={option}>
-                      最近 {option} 期
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <PulseChart index={pulseIndex} days={days} />
-            </div>
-          </section>
-        )}
-        {route === '全球新闻' && (
-          <section>
-            <h2>全球新闻观察</h2>
-            {NEWS.map(([topic, title, body], index) => (
-              <details key={title} open={index === 0}>
-                <summary>
-                  <small>{topic}</small>
-                  {title}
-                </summary>
-                <p>{body}</p>
-                <small>编辑示例 · 情景分析</small>
-              </details>
-            ))}
-          </section>
-        )}
-        {route === '行业研究' && (
-          <section>
-            <div className="tools">
-              <select aria-label="行业" value={industry} onChange={(event) => setIndustry(Number(event.target.value))}>
-                {INDUSTRIES.map((name, index) => (
-                  <option key={name} value={index}>
-                    {name}
-                  </option>
-                ))}
-              </select>
-              <input
-                aria-label="搜索公司"
-                placeholder="搜索样本名称或编号"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-              />
-              <button type="button" onClick={() => setDescending((value) => !value)}>
-                编号{descending ? '降序' : '升序'}
-              </button>
-              <button type="button" onClick={() => setCardView((value) => !value)}>
-                {cardView ? '表格视图' : '卡片视图'}
-              </button>
-            </div>
-            <div className={cardView ? 'cards' : 'rows'}>
-              {companies.map((name) => (
-                <a key={name} href={hashHref(name)}>
-                  <b>{name}</b>
-                  <small>研究档案　·　评级待评</small>
-                </a>
-              ))}
-            </div>
-            {companies.length === 0 && <p>没有匹配的公司。</p>}
-          </section>
-        )}
-        {route.includes('样本 ') && (
-          <section className="panel">
-            <h2>公司研究档案</h2>
-            <p>虚构样本公司 · 财务与估值待核验 · 评级待评</p>
-            <button type="button" onClick={() => setYears((value) => (value === 3 ? 5 : 3))}>
-              查看最近 {years === 3 ? 5 : 3} 年
-            </button>
-            <table>
-              <thead>
-                <tr>
-                  <th>报告期</th>
-                  <th>营收</th>
-                  <th>净利润</th>
-                  <th>经营现金流</th>
-                </tr>
-              </thead>
-              <tbody>
-                {['最新季度', ...Array.from({ length: years }, (_, index) => String(2025 - index))].map((period) => (
-                  <tr key={period}>
-                    <td>{period}</td>
-                    <td>待披露</td>
-                    <td>待披露</td>
-                    <td>待披露</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <a href={hashHref('行业研究')}>返回观察名单</a>
-          </section>
-        )}
-        {route === '历史简报' && (
-          <section>
-            <h2>按日期查阅</h2>
-            {briefs.map((brief) => (
-              <a key={brief.id} className="archive" href={hashHref(briefPath(brief))}>
-                {brief.date}　{brief.title} · 修订 {brief.revision}
-              </a>
-            ))}
-            <a className="archive" href={hashHref('2026-12-02')}>
-              2026.12.02　市场研究晨报　›
-            </a>
-          </section>
-        )}
+        {view.page === '市场总览' && <Overview />}
+        {view.page === '晨报' && brief && <BriefLayout report={brief} />}
+        {view.page === '行业研究' && <IndustryPage name={view.extra} />}
+        {view.page === '股票观察名单' && <WatchPage />}
+        {view.page === '个股研究' && <StockPage symbol={view.extra} />}
+        {view.page === '新闻与事件' && <EventsPage />}
+        {view.page === '研究记录' && <Archive />}
+        {view.page === '市场行情' && <DemoPulse />}
+        {view.page === '演示个股' && <DemoStock name={view.extra} />}
         <footer>
           <p>{DISCLAIMER}</p>
         </footer>

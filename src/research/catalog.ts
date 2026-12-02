@@ -1,6 +1,5 @@
 import briefR2 from '../data/2026-12-02-r2.json'
 import type { Brief, IndexQuote, WatchStock } from '../types'
-import { INDUSTRIES } from '../data/pulse'
 
 export type DataKind = '晨报记录' | '演示数据' | '暂无数据'
 
@@ -22,6 +21,7 @@ export interface ResearchEvent {
   direction: '正' | '负' | '分化'
   summary: string
   kind: '晨报记录'
+  role: '客观数据' | '分析意见'
   review: boolean
 }
 
@@ -75,13 +75,7 @@ export const BREADTH = {
 }
 
 export const FORMAL_LIST_NOTE =
-  '正式观察名单只收沪深北 A 股，六个行业各 10 只，且必须由你确认后才生效。当前没有经你确认的正式名单，下面不新增、不替换任何正式名称。'
-
-export const DEMO_INDUSTRIES = INDUSTRIES
-
-export function demoNames(industry: string): string[] {
-  return Array.from({ length: 10 }, (_, index) => `${industry}样本 ${String(index + 1).padStart(2, '0')}`)
-}
+  '正式观察名单只收沪深北 A 股，六个行业各 10 只。ChatGPT 与 Gemini 的材料还没到，名单未确认，页面不锁定任何名称。'
 
 const CNFIN = 'https://www.cnfin.com/gs-lb/detail/20261201/4502789_1.html'
 const AP = 'https://apnews.com/article/wall-street-stocks-dow-nasdaq-75aba9fb5759b3e8046092cf4f69f3f3'
@@ -98,6 +92,7 @@ export const EVENTS: ResearchEvent[] = [
     direction: '正',
     summary: '43 家上涨，主力净流入 20.17 亿元，其中 7 家超过 1 亿元。这是板块事实，不是全市场涨跌家数。',
     kind: '晨报记录',
+    role: '客观数据',
     review: false,
   },
   {
@@ -110,6 +105,7 @@ export const EVENTS: ResearchEvent[] = [
     direction: '负',
     summary: '高位连板兑现压力集中释放。建议即时复核，尚未写入任何正式名单。',
     kind: '晨报记录',
+    role: '分析意见',
     review: true,
   },
   {
@@ -122,6 +118,7 @@ export const EVENTS: ResearchEvent[] = [
     direction: '负',
     summary: '10 天 8 板之后，自 2026-12-01 开市起停牌核查。代码未在晨报中单列，这里不补代码。',
     kind: '晨报记录',
+    role: '分析意见',
     review: true,
   },
   {
@@ -134,6 +131,7 @@ export const EVENTS: ResearchEvent[] = [
     direction: '负',
     summary: '收到处罚告知后被实施 ST 风险警示。代码未在晨报中单列，这里不补代码。',
     kind: '晨报记录',
+    role: '分析意见',
     review: true,
   },
   {
@@ -147,6 +145,7 @@ export const EVENTS: ResearchEvent[] = [
     direction: '分化',
     summary: 'AMD +8.40%，MU +5.96%。美股只作全球对标，不占 A 股正式观察名额。NVDA +2.70%，政府持股传闻未经证实。',
     kind: '晨报记录',
+    role: '客观数据',
     review: false,
   },
 ]

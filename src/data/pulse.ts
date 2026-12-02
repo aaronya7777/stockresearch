@@ -1,3 +1,4 @@
+/** 旧演示分类，不是已确认的六个行业。 */
 export const INDUSTRIES = ['科技与AI', '医药与医疗', '新能源', '金融', '消费', '能源与资源', '高端制造与军工']
 
 export const PULSE_NAMES = [

@@ -2,11 +2,10 @@ import { useMemo, useState } from 'react'
 import { BriefView } from './BriefView'
 import { PulseChart } from './PulseChart'
 import { briefs, briefPath } from '../data/briefs'
-import { CLUES, NEWS, PULSE_NAMES, hashHref, sampleSeries } from '../data/pulse'
+import { CLUES, NEWS, PULSE_NAMES, hashHref } from '../data/pulse'
 import {
   BREADTH,
   CORE_METRICS,
-  DEMO_INDUSTRIES,
   EVENTS,
   FORMAL_LIST_NOTE,
   MARKET_STATUS,
@@ -14,18 +13,15 @@ import {
   SUMMARY,
   TURNOVER,
   ashareMentions,
-  demoNames,
   findMention,
   signed,
-  usMentions,
-  type Mention,
 } from '../research/catalog'
-import { scoreStock } from '../research/scoring'
+import type { ListQuery, ListRow, MentionSort, MentionUniverse } from '../research/model'
+import { eventsForMention, financialsFor, formalIndustries, queryEvents, queryRows, querySeats, quoteFor, scoreFor, valuationFor } from '../research/store'
 import briefR2 from '../data/2026-12-02-r2.json'
 import type { Brief } from '../types'
 
 const latest = briefR2 as Brief
-const score = scoreStock()
 
 function Pct({ value }: { value: number | null }) {
   if (value == null) return <span className="muted">暂无数据</span>
@@ -102,14 +98,14 @@ export function Overview() {
 
       <section>
         <h2>行业观察</h2>
-        <p className="note">{FORMAL_LIST_NOTE} 下面沿用站内已有的演示行业分类，行业涨跌未接入，不填假数。</p>
+        <p className="note">{FORMAL_LIST_NOTE} 行业涨跌未接入，空名额不填假数。</p>
         <div className="industry-grid">
-          {DEMO_INDUSTRIES.map((name) => (
-            <a key={name} className="industry-card" href={hashHref(`行业/${name}`)}>
-              <b>{name}</b>
-              <span>行业表现 · 暂无数据</span>
-              <span>演示样本 10 只 · 正式名单 0/10</span>
-              <small>最值得关注的变化：暂无该行业的已核实数据</small>
+          {formalIndustries().map((slot) => (
+            <a key={slot.id} className="industry-card" href={hashHref(`行业/${slot.id}`)}>
+              <b>待确认</b>
+              <span>行业名额 {slot.index}/6 · 暂无数据</span>
+              <span>正式名单 0/10</span>
+              <small>最值得关注的变化：暂无数据</small>
             </a>
           ))}
         </div>
@@ -127,7 +123,9 @@ export function Overview() {
                   {item.name} {item.symbol}
                 </b>
                 <Pct value={item.changePct} />
-                <span>{item.why}</span>
+                <span>
+                  {item.why} · 晨报记录 · 待确认
+                </span>
               </a>
             ))}
         </div>
@@ -182,7 +180,7 @@ export function EventList({ items }: { items: typeof EVENTS }) {
           <h3>{event.title}</h3>
           <p>{event.summary}</p>
           <p className="meta">
-            {event.subjects.join('、')} · {event.sourceName}
+            <Kind kind={event.role} /> {event.subjects.join('、')} · {event.sourceName}
             {event.sourceUrl && (
               <a href={event.sourceUrl} target="_blank" rel="noopener noreferrer">
                 来源
@@ -199,9 +197,7 @@ export function EventList({ items }: { items: typeof EVENTS }) {
 export function EventsPage() {
   const [importance, setImportance] = useState('全部')
   const [query, setQuery] = useState('')
-  const items = EVENTS.filter((event) => (importance === '全部' ? true : event.importance === importance)).filter((event) =>
-    `${event.title}${event.summary}${event.subjects.join('')}`.includes(query.trim()),
-  )
+  const items = queryEvents(importance, query)
   return (
     <section>
       <h1>新闻与事件</h1>
@@ -232,22 +228,17 @@ export function EventsPage() {
 }
 
 export function IndustryPage({ name }: { name: string }) {
-  const industry = DEMO_INDUSTRIES.includes(name) ? name : DEMO_INDUSTRIES[0]
+  const slot = formalIndustries().find((item) => item.id === name)
   const [query, setQuery] = useState('')
   const [cardView, setCardView] = useState(false)
   const [descending, setDescending] = useState(false)
-  const rows = useMemo(() => {
-    const list = demoNames(industry).filter((item) => item.includes(query.trim()))
-    if (descending) list.reverse()
-    return list
-  }, [industry, query, descending])
+  const rows = useMemo(() => querySeats(slot?.id ?? 'unconfirmed', query, descending), [slot?.id, query, descending])
   return (
     <section>
-      <h1>{industry}</h1>
-      <p className="note">
-        研究日期沿用晨报 2026-12-02。{FORMAL_LIST_NOTE}
-      </p>
-      <Kind kind="演示数据" />
+      <h1>{slot ? `行业名额 ${slot.index}` : '待确认'}</h1>
+      <p className="note">研究日期沿用晨报 2026-12-02。{FORMAL_LIST_NOTE}</p>
+      {!slot && <p className="demo-banner">「{name}」是旧的演示分类，不是已确认行业。下面的名额全部待确认。</p>}
+      <Kind kind="待确认" />
       <div className="split">
         <article>
           <h2>行业概览</h2>
@@ -256,31 +247,15 @@ export function IndustryPage({ name }: { name: string }) {
         </article>
         <article>
           <h2>全球对标</h2>
-          {industry === '科技与AI' ? (
-            <ul>
-              {usMentions()
-                .filter((item) => item.theme === 'AI算力芯片' || item.symbol === 'AMD' || item.symbol === 'MU')
-                .slice(0, 4)
-                .map((item) => (
-                  <li key={item.symbol}>
-                    <a href={hashHref(`股票/${item.symbol}`)}>
-                      {item.name} {item.symbol}
-                    </a>
-                    <span> 美股 · 不占 A 股名额 · {item.changeLabel}</span>
-                  </li>
-                ))}
-            </ul>
-          ) : (
-            <p>暂无该行业已核实的海外对标。</p>
-          )}
+          <p>暂无该行业已核实的海外对标。美股记录在观察名单里，不占这 10 个名额。</p>
         </article>
       </div>
       <div className="sectionhead">
-        <h2>演示样本</h2>
+        <h2>正式名额 · 待确认</h2>
         <div className="tools">
-          <input aria-label="搜索公司" placeholder="搜索样本名称或编号" value={query} onChange={(event) => setQuery(event.target.value)} />
+          <input aria-label="搜索名额" placeholder="搜索名称或代码" value={query} onChange={(event) => setQuery(event.target.value)} />
           <button type="button" onClick={() => setDescending((value) => !value)}>
-            编号{descending ? '降序' : '升序'}
+            名额{descending ? '降序' : '升序'}
           </button>
           <button type="button" onClick={() => setCardView((value) => !value)}>
             {cardView ? '表格视图' : '卡片视图'}
@@ -289,24 +264,26 @@ export function IndustryPage({ name }: { name: string }) {
       </div>
       {cardView ? (
         <div className="cards">
-          {rows.map((item) => (
-            <a key={item} href={hashHref(item)}>
-              <b>{item}</b>
-              <small>演示数据 · 暂不评分</small>
+          {rows.map((row) => (
+            <a key={row.key} href={row.href ? hashHref(row.href) : hashHref(`行业/${slot?.id ?? 'slot-1'}`)}>
+              <b>{row.name}</b>
+              <small>
+                名额 {row.order} · {row.badge} · {row.scoreLabel}
+              </small>
             </a>
           ))}
         </div>
       ) : (
-        <NameTable rows={rows.map((item, index) => ({ rank: index + 1, name: item, href: hashHref(item) }))} />
+        <NameTable rows={rows} />
       )}
-      {rows.length === 0 && <p>没有匹配的公司。</p>}
+      {rows.length === 0 && <p>没有匹配的名额。</p>}
       <h2>行业结论</h2>
-      <p>数据事实：暂无该行业的已核实行情。分析判断和 AI 建议：没有足够材料，不写结论。</p>
+      <p>数据事实：暂无数据。分析判断和 AI 建议：没有足够材料，不写结论。</p>
     </section>
   )
 }
 
-function NameTable({ rows }: { rows: { rank: number; name: string; href: string }[] }) {
+function NameTable({ rows }: { rows: ListRow[] }) {
   return (
     <div className="table-wrap">
       <table>
@@ -323,16 +300,14 @@ function NameTable({ rows }: { rows: { rank: number; name: string; href: string 
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={row.name}>
-              <td>{row.rank}</td>
-              <td>
-                <a href={row.href}>{row.name}</a>
-              </td>
-              <td>暂无数据</td>
-              <td>暂无数据</td>
-              <td>暂无数据</td>
-              <td>{score.status}</td>
-              <td>待核实</td>
+            <tr key={row.key}>
+              <td>{row.order}</td>
+              <td>{row.href ? <a href={hashHref(row.href)}>{row.name}</a> : row.name}</td>
+              <td>{row.symbol ?? '暂无数据'}</td>
+              <td>{row.priceLabel}</td>
+              <td>{row.changePct == null ? row.changeLabel : <Pct value={row.changePct} />}</td>
+              <td>{row.scoreLabel}</td>
+              <td>{row.ratingLabel}</td>
             </tr>
           ))}
         </tbody>
@@ -344,32 +319,50 @@ function NameTable({ rows }: { rows: { rank: number; name: string; href: string 
 export function WatchPage() {
   const [query, setQuery] = useState('')
   const [cardView, setCardView] = useState(false)
-  const [market, setMarket] = useState<'A股' | '美股'>('A股')
-  const rows = (market === 'A股' ? ashareMentions() : usMentions()).filter((item) =>
-    `${item.name}${item.symbol}${item.theme}`.toLowerCase().includes(query.trim().toLowerCase()),
-  )
+  const [universe, setUniverse] = useState<MentionUniverse>('ashare-brief')
+  const [sort, setSort] = useState<MentionSort>('as-listed')
+  const [descending, setDescending] = useState(false)
+  const listQuery: ListQuery = { universe, text: query, sort, descending }
+  const rows = queryRows(listQuery)
+  const formalEmpty = universe === 'formal' && rows.every((row) => row.symbol == null)
   return (
     <section>
       <h1>股票观察名单</h1>
       <p className="note">{FORMAL_LIST_NOTE}</p>
       <div className="tools">
-        <select aria-label="市场" value={market} onChange={(event) => setMarket(event.target.value as 'A股' | '美股')}>
-          <option value="A股">A 股晨报记录</option>
-          <option value="美股">美股对标（不占名额）</option>
+        <select aria-label="名单范围" value={universe} onChange={(event) => setUniverse(event.target.value as MentionUniverse)}>
+          <option value="ashare-brief">A 股晨报记录</option>
+          <option value="us-comp">美股对标（不占名额）</option>
+          <option value="formal">正式名单（待确认）</option>
         </select>
+        <select aria-label="排序" value={sort} onChange={(event) => setSort(event.target.value as MentionSort)}>
+          <option value="as-listed">记录顺序</option>
+          <option value="change">涨跌幅</option>
+          <option value="name">名称</option>
+        </select>
+        <button type="button" onClick={() => setDescending((value) => !value)}>
+          {descending ? '降序' : '升序'}
+        </button>
         <input aria-label="搜索公司" placeholder="名称或代码" value={query} onChange={(event) => setQuery(event.target.value)} />
         <button type="button" onClick={() => setCardView((value) => !value)}>
           {cardView ? '表格视图' : '卡片视图'}
         </button>
       </div>
-      {cardView ? (
+      {formalEmpty ? (
+        <p className="note">
+          60 个名额均待确认，材料未到。当前筛选命中 {rows.length} 个空名额。排序已接到名单接口（
+          {sort === 'name' ? '名称' : sort === 'change' ? '涨跌幅' : '记录顺序'} · {descending ? '降序' : '升序'}），没有填入股票，暂不评分。
+        </p>
+      ) : cardView ? (
         <div className="cards">
-          {rows.map((item) => (
-            <a key={item.symbol} href={hashHref(`股票/${item.symbol}`)}>
+          {rows.map((row) => (
+            <a key={row.key} href={hashHref(row.href ?? '股票观察名单')}>
               <b>
-                {item.name} {item.symbol}
+                {row.name} {row.symbol}
               </b>
-              <small>{item.changeLabel} · {score.status}</small>
+              <small>
+                {row.badge} · {row.changeLabel} · {row.scoreLabel}
+              </small>
             </a>
           ))}
         </div>
@@ -381,7 +374,7 @@ export function WatchPage() {
   )
 }
 
-function MentionTable({ rows }: { rows: Mention[] }) {
+function MentionTable({ rows }: { rows: ListRow[] }) {
   return (
     <div className="table-wrap">
       <table>
@@ -398,22 +391,28 @@ function MentionTable({ rows }: { rows: Mention[] }) {
           </tr>
         </thead>
         <tbody>
-          {rows.map((item) => (
-            <tr key={item.symbol}>
+          {rows.map((row) => (
+            <tr key={row.key}>
               <td>
-                <a href={hashHref(`股票/${item.symbol}`)}>
-                  {item.name}
-                  <br />
-                  <code>{item.symbol}</code>
-                </a>
+                {row.href ? (
+                  <a href={hashHref(row.href)}>
+                    {row.name}
+                    <br />
+                    <code>{row.symbol}</code>
+                  </a>
+                ) : (
+                  row.name
+                )}
+                <br />
+                <Kind kind={row.badge} />
               </td>
-              <td>暂无数据</td>
-              <td>{item.changePct == null ? item.changeLabel : <Pct value={item.changePct} />}</td>
-              <td>{score.status}</td>
-              <td>暂无数据</td>
-              <td>待核实</td>
-              <td>暂无数据</td>
-              <td>{item.why}</td>
+              <td>{row.priceLabel}</td>
+              <td>{row.changePct == null ? row.changeLabel : <Pct value={row.changePct} />}</td>
+              <td>{row.scoreLabel}</td>
+              <td>{row.dimensionsLabel}</td>
+              <td>{row.ratingLabel}</td>
+              <td>{row.valuationLabel}</td>
+              <td>{row.why}</td>
             </tr>
           ))}
         </tbody>
@@ -427,19 +426,25 @@ const TABS = ['研究总览', '六维评分', '财务分析', '估值分析', '�
 export function StockPage({ symbol }: { symbol: string }) {
   const [tab, setTab] = useState<(typeof TABS)[number]>('研究总览')
   const item = findMention(symbol)
+  const quote = quoteFor(symbol)
+  const score = scoreFor(item?.symbol ?? null)
+  const financials = financialsFor(symbol)
+  const valuation = valuationFor(symbol)
   if (!item) {
     return (
       <section>
         <h1>个股研究</h1>
-        <p>没有这份代码的晨报记录。正式名单仍待你确认，这里不临时补一只股票。</p>
+        <p>没有这份代码的晨报记录。正式名单仍待确认，这里不临时补一只股票。</p>
+        <p>最新价：暂无数据。综合评分：{score.status}。</p>
         <a href={hashHref('股票观察名单')}>返回观察名单</a>
       </section>
     )
   }
+  const priceLabel = quote.price.value == null ? '暂无数据' : String(quote.price.value)
   return (
     <section>
       <p className="kicker">
-        {item.market} · {item.theme} · {item.market === '美股' ? '全球对标，不占 A 股名额' : '晨报记录，不是正式名单'}
+        {item.market} · {item.theme} · {item.market === '美股' ? '全球对标，不占 A 股名额' : '晨报记录 · 待确认，不是正式名单'}
       </p>
       <h1>
         {item.name} <code>{item.symbol}</code>
@@ -447,7 +452,7 @@ export function StockPage({ symbol }: { symbol: string }) {
       <div className="metric-grid">
         <article className="metric">
           <small>最新价</small>
-          <strong>暂无数据</strong>
+          <strong>{priceLabel}</strong>
           <Kind kind="暂无数据" />
         </article>
         <article className="metric">
@@ -457,11 +462,11 @@ export function StockPage({ symbol }: { symbol: string }) {
         </article>
         <article className="metric">
           <small>综合评分 / 60</small>
-          <strong>{score.status}</strong>
+          <strong>{score.status === '已计算' && score.total != null ? `${score.total} / 60` : score.status}</strong>
           <span className="muted">评级待核实</span>
         </article>
       </div>
-      <p className="note">数据截止 2026-12-01 收盘。价格、财务报表和估值没有接入。{score.reason}</p>
+      <p className="note">数据截止 2026-12-01 收盘。{quote.price.reason} {score.reason}</p>
       <div className="tabs" role="tablist">
         {TABS.map((name) => (
           <button key={name} type="button" className={tab === name ? 'selected' : ''} onClick={() => setTab(name)}>
@@ -478,15 +483,31 @@ export function StockPage({ symbol }: { symbol: string }) {
       {tab === '六维评分' && (
         <article>
           <p>
-            六个维度各 {10} 分，合计最高 {score.max} 分。{score.status}
+            六个维度各 10 分，合计最高 {score.max} 分。{score.status}
           </p>
+          <ul>
+            {score.dimensions.map((dimension) => (
+              <li key={dimension.index}>
+                维度 {dimension.index}：{dimension.score == null ? '暂无数据 / 暂不评分' : dimension.score}。{dimension.reason}
+              </li>
+            ))}
+          </ul>
           <p>{score.reason}</p>
         </article>
       )}
-      {tab === '财务分析' && <p>利润表、资产负债表、现金流量表：暂无数据。不把缺失记成 0。</p>}
-      {tab === '估值分析' && <p>PE、PB、历史区间和同行比较：暂无数据。没有估值数字，就不写贵或便宜。</p>}
+      {tab === '财务分析' && (
+        <p>
+          报告期：{financials.period ?? '暂无数据'}。营收：{financials.revenue.value ?? '暂无数据'}。净利润：{financials.netIncome.value ?? '暂无数据'}。经营现金流：
+          {financials.operatingCashflow.value ?? '暂无数据'}。{financials.revenue.reason}
+        </p>
+      )}
+      {tab === '估值分析' && (
+        <p>
+          {valuation.note} PE：{valuation.pe.value ?? '暂无数据'}。PB：{valuation.pb.value ?? '暂无数据'}。PS：{valuation.ps.value ?? '暂无数据'}。
+        </p>
+      )}
       {tab === '行业与竞争' && <p>所属主题：{item.theme}。竞争地位和全球份额：暂无数据。</p>}
-      {tab === '新闻与重大事件' && <EventList items={EVENTS.filter((event) => event.subjects.some((subject) => subject.includes(item.symbol) || subject.includes(item.name) || subject.includes(item.theme.slice(0, 2))))} />}
+      {tab === '新闻与重大事件' && <EventList items={eventsForMention(item.symbol, item.name, item.theme)} />}
       {tab === '研究历史' && (
         <p>
           目前只有 2026-12-02 晨报 r1 与 r2。<a href={hashHref(briefPath(latest))}>打开 r2</a>
@@ -522,23 +543,18 @@ export function DemoPulse() {
       <p className="demo-banner">演示数据。这些点位是公式生成的样本，不是收盘行情，不能拿来和晨报里的指数对照。</p>
       <div className="tiles">
         {PULSE_NAMES.map((name, item) => {
-          const series = sampleSeries(item)
-          const change = (series[89] / series[88] - 1) * 100
           return (
             <button key={name} type="button" className={`tile${index === item ? ' selected' : ''}`} onClick={() => setIndex(item)}>
               {name}
-              <strong>{series[89].toLocaleString()}</strong>
-              <em className={change < 0 ? 'down' : ''}>
-                {change >= 0 ? '+' : ''}
-                {change.toFixed(2)}%
-              </em>
+              <strong>演示数据</strong>
+              <em>非行情</em>
             </button>
           )
         })}
       </div>
       <div className="panel">
         <div className="sectionhead">
-          <h3>{PULSE_NAMES[index]}走势</h3>
+          <h3>{PULSE_NAMES[index]}走势 · 演示数据</h3>
           <select aria-label="趋势区间" value={days} onChange={(event) => setDays(Number(event.target.value))}>
             {[10, 30, 90].map((option) => (
               <option key={option} value={option}>
@@ -558,8 +574,8 @@ export function DemoStock({ name }: { name: string }) {
   return (
     <section className="panel">
       <p className="demo-banner">演示数据。这是虚构样本，不是正式观察名单，也没有行情和财报。</p>
-      <h1>{name}</h1>
-      <p>综合评分：{score.status}。评级：待核实。</p>
+      <h1>演示数据 · {name}</h1>
+      <p>综合评分：暂不评分。评级：待核实。财务：暂无数据。</p>
       <button type="button" onClick={() => setYears((value) => (value === 3 ? 5 : 3))}>
         查看最近 {years === 3 ? 5 : 3} 年
       </button>
@@ -573,7 +589,7 @@ export function DemoStock({ name }: { name: string }) {
           </tr>
         </thead>
         <tbody>
-          {['最新季度', ...Array.from({ length: years }, (_, index) => String(2025 - index))].map((period) => (
+          {['样本期 · 最新', ...Array.from({ length: years }, (_, index) => `样本期 ${index + 1}`)].map((period) => (
             <tr key={period}>
               <td>{period}</td>
               <td>暂无数据</td>
@@ -583,7 +599,7 @@ export function DemoStock({ name }: { name: string }) {
           ))}
         </tbody>
       </table>
-      <a href={hashHref(`行业/${DEMO_INDUSTRIES.find((item) => name.startsWith(item)) ?? DEMO_INDUSTRIES[0]}`)}>返回行业</a>
+      <a href={hashHref('行业/slot-1')}>返回行业</a>
     </section>
   )
 }

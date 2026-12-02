@@ -12,7 +12,8 @@ import {
   WatchPage,
 } from './components/ResearchPages'
 import { briefPath, briefs, findBrief } from './data/briefs'
-import { DEMO_INDUSTRIES, ashareMentions, usMentions } from './research/catalog'
+import { ashareMentions, usMentions } from './research/catalog'
+import { formalIndustries } from './research/store'
 import { hashHref } from './data/pulse'
 import type { Brief } from './types'
 
@@ -36,7 +37,7 @@ function resolve(route: string): { page: string; extra: string; brief?: Brief } 
   if (route === '晨报总览' || route === '市场总览') return { page: '市场总览', extra: '' }
   if (route === '全球新闻' || route === '新闻与事件') return { page: '新闻与事件', extra: '' }
   if (route === '历史简报' || route === '研究记录') return { page: '研究记录', extra: '' }
-  if (route === '行业研究') return { page: '行业研究', extra: DEMO_INDUSTRIES[0] }
+  if (route === '行业研究') return { page: '行业研究', extra: formalIndustries()[0]?.id ?? 'slot-1' }
   if (route.startsWith('行业/')) return { page: '行业研究', extra: route.slice(3) }
   if (route === '股票观察名单') return { page: '股票观察名单', extra: '' }
   if (route === '个股研究') return { page: '个股研究', extra: ashareMentions()[0]?.symbol ?? '' }

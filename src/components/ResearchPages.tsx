@@ -15,8 +15,8 @@ import {
   signed,
 } from '../research/catalog'
 import type { ListRow } from '../research/model'
-import { findFormalSeat, formalSeats, type FormalSeat } from '../research/formalList'
-import { eventsForMention, financialsFor, formalIndustries, queryEvents, querySeats, quoteFor, scoreFor, valuationFor } from '../research/store'
+import { findFormalSeat, formalIndustryList, formalSeats, type FormalSeat } from '../research/formalList'
+import { eventsForMention, financialsFor, queryEvents, quoteFor, scoreFor, valuationFor } from '../research/store'
 import type { Brief } from '../types'
 
 function Pct({ value }: { value: number | null }) {
@@ -33,6 +33,7 @@ export function Overview() {
     <>
       <section className="status-bar">
         <div>
+          <p className="kicker">欢迎蔡女士</p>
           <h1>市场总览</h1>
           <p>每日研究简报 · {MARKET_STATUS.tradeDate}</p>
         </div>
@@ -145,17 +146,49 @@ export function EventsPage() {
 }
 
 export function IndustryPage({ name }: { name: string }) {
-  const slot = formalIndustries().find((item) => item.id === name)
+  const industries = formalIndustryList()
+  const slot = industries.find((item) => item.id === name)
   const [query, setQuery] = useState('')
   const [cardView, setCardView] = useState(false)
   const [descending, setDescending] = useState(false)
-  const rows = useMemo(() => querySeats(slot?.id ?? 'unconfirmed', query, descending), [slot?.id, query, descending])
+  const rows = useMemo(() => {
+    const needle = query.trim().toLowerCase()
+    const matched = formalSeats().filter((seat) => seat.industryId === (slot?.id ?? ''))
+    const filtered = needle
+      ? matched.filter((seat) => `${seat.name}${seat.symbol}${seat.code}`.toLowerCase().includes(needle))
+      : matched
+    const ordered = descending ? [...filtered].reverse() : filtered
+    return ordered.map(
+      (seat): ListRow => ({
+        key: seat.symbol,
+        order: seat.order,
+        href: `股票/${seat.symbol}`,
+        name: seat.name,
+        symbol: seat.symbol,
+        priceLabel: '暂无数据',
+        changePct: null,
+        changeLabel: '暂无数据',
+        scoreLabel: '数据不足 / 暂不评分',
+        dimensionsLabel: '暂无数据',
+        ratingLabel: '暂无数据',
+        valuationLabel: '暂无数据',
+        why: '正式观察名单。行情、估值和评分暂无数据。',
+        badge: '待确认',
+        role: '暂无数据',
+      }),
+    )
+  }, [slot?.id, query, descending])
   return (
     <section>
-      <h1>{slot ? `行业名额 ${slot.index}` : '待确认'}</h1>
+      <h1>{slot?.name ?? '暂无数据'}</h1>
       <p className="note">研究日期沿用晨报 2026-12-02。{FORMAL_LIST_NOTE}</p>
-      {!slot && <p className="demo-banner">「{name}」是旧的演示分类，不是已确认行业。下面的名额全部待确认。</p>}
-      <Kind kind="待确认" />
+      <div className="tools">
+        {industries.map((item) => (
+          <a key={item.id} href={hashHref(`行业/${item.id}`)}>
+            {item.name}
+          </a>
+        ))}
+      </div>
       <div className="split">
         <article>
           <h2>行业概览</h2>
@@ -168,7 +201,7 @@ export function IndustryPage({ name }: { name: string }) {
         </article>
       </div>
       <div className="sectionhead">
-        <h2>正式名额 · 待确认</h2>
+        <h2>正式名额</h2>
         <div className="tools">
           <input aria-label="搜索名额" placeholder="搜索名称或代码" value={query} onChange={(event) => setQuery(event.target.value)} />
           <button type="button" onClick={() => setDescending((value) => !value)}>
@@ -185,7 +218,7 @@ export function IndustryPage({ name }: { name: string }) {
             <a key={row.key} href={row.href ? hashHref(row.href) : hashHref(`行业/${slot?.id ?? 'slot-1'}`)}>
               <b>{row.name}</b>
               <small>
-                名额 {row.order} · {row.badge} · {row.scoreLabel}
+                名额 {row.order} · {row.scoreLabel}
               </small>
             </a>
           ))}
@@ -268,7 +301,7 @@ export function WatchPage({ symbol }: { symbol: string }) {
                 >
                   <td>{seat.name ?? '暂无数据'}</td>
                   <td className="num">{seat.symbol ?? '暂无数据'}</td>
-                  <td>{seat.industry ?? '暂无数据'}{seat.order ? ` · 第 ${seat.order} 只` : ''}</td>
+                  <td>{seat.industry}</td>
                 </tr>
               ))}
             </tbody>
@@ -312,7 +345,34 @@ function FormalDetail({ seat, missingSymbol }: { seat: FormalSeat | null; missin
           <strong className="num">暂无数据</strong>
         </article>
       </div>
-      <p>财务、估值与评分暂无数据，暂不评分。没有把缺失项记成 0。</p>
+      {seat.unit && <p>单位：{seat.unit}。口径为 2026 年 1—9 月累计，资产负债表为 2026-09-30。</p>}
+      {seat.facts.length > 0 ? (
+        <div className="table-wrap">
+          <table>
+            <tbody>
+              {seat.facts.map((fact) => (
+                <tr key={fact.label}>
+                  <th>{fact.label}</th>
+                  <td className="num">{fact.value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <p>财务暂无数据。</p>
+      )}
+      {seat.notes.map((note) => (
+        <p key={note}>{note}</p>
+      ))}
+      {seat.pdfUrl && (
+        <p>
+          <a href={seat.pdfUrl} target="_blank" rel="noopener noreferrer">
+            2026 年三季报原文{seat.pdfDate ? `（${seat.pdfDate}）` : ''}
+          </a>
+        </p>
+      )}
+      <p>其余未列出的财务字段、估值（PE、PB）和事件均为暂无数据。暂不评分。</p>
     </article>
   )
 }

@@ -11,8 +11,7 @@ import {
   WatchPage,
 } from './components/ResearchPages'
 import { briefPath, briefs, findBrief } from './data/briefs'
-import { formalSeats } from './research/formalList'
-import { formalIndustries } from './research/store'
+import { findFormalSeat, formalIndustryList, formalSeats } from './research/formalList'
 import { hashHref } from './data/pulse'
 import type { Brief } from './types'
 
@@ -35,7 +34,7 @@ function resolve(route: string): { page: string; extra: string; brief?: Brief } 
   if (route === '晨报总览' || route === '市场总览') return { page: '市场总览', extra: '' }
   if (route === '全球新闻' || route === '新闻与事件') return { page: '新闻与事件', extra: '' }
   if (route === '历史简报' || route === '研究记录') return { page: '研究记录', extra: '' }
-  if (route === '行业研究') return { page: '行业研究', extra: formalIndustries()[0]?.id ?? 'slot-1' }
+  if (route === '行业研究') return { page: '行业研究', extra: formalIndustryList()[0]?.id ?? 'tech' }
   if (route.startsWith('行业/')) return { page: '行业研究', extra: route.slice(3) }
   if (route === '股票观察名单' || route === '个股研究' || route === '观察名单') return { page: '观察名单', extra: '' }
   if (route.startsWith('股票/')) return { page: '观察名单', extra: route.slice(3) }
@@ -50,6 +49,11 @@ export function App() {
   const [route, setRoute] = useState(readRoute)
   const [search, setSearch] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
+  const [entered, setEntered] = useState(() => sessionStorage.getItem('stockresearch-browse') === '1')
+  const enter = () => {
+    sessionStorage.setItem('stockresearch-browse', '1')
+    setEntered(true)
+  }
 
   useEffect(() => {
     const onHash = () => {
@@ -78,6 +82,28 @@ export function App() {
     return () => observer.disconnect()
   }, [])
 
+  if (!entered) {
+    return (
+      <main>
+        <h1>欢迎蔡女士</h1>
+        <p>StockResearch · 个人研究记录。这里不核验账号。</p>
+        <form
+          onSubmit={(event) => {
+            event.preventDefault()
+            enter()
+          }}
+        >
+          <button type="submit">进入</button>
+        </form>
+        <p>
+          <button type="button" onClick={enter}>
+            跳过，直接浏览
+          </button>
+        </p>
+      </main>
+    )
+  }
+
   return (
     <>
       <header>
@@ -85,8 +111,7 @@ export function App() {
           className="top-search"
           onSubmit={(event) => {
             event.preventDefault()
-            const text = search.trim().toLowerCase()
-            const hit = symbols.find((item) => item.symbol?.toLowerCase() === text || item.name?.toLowerCase() === text || item.name?.includes(search.trim()))
+            const hit = findFormalSeat(search) ?? symbols.find((item) => item.name.includes(search.trim()))
             location.hash = encodeURIComponent(hit ? `股票/${hit.symbol ?? hit.name}` : '观察名单')
           }}
         >

@@ -8,11 +8,10 @@ import {
   EventsPage,
   IndustryPage,
   Overview,
-  StockPage,
   WatchPage,
 } from './components/ResearchPages'
 import { briefPath, briefs, findBrief } from './data/briefs'
-import { ashareMentions, usMentions } from './research/catalog'
+import { formalSeats } from './research/formalList'
 import { formalIndustries } from './research/store'
 import { hashHref } from './data/pulse'
 import type { Brief } from './types'
@@ -22,8 +21,7 @@ const DISCLAIMER = '本晨报仅作公开市场数据整理与研究方法演示
 const NAV = [
   ['市场总览', '市场总览'],
   ['行业研究', '行业研究'],
-  ['股票观察名单', '股票观察名单'],
-  ['个股研究', '个股研究'],
+  ['观察名单', '观察名单'],
   ['新闻与事件', '新闻与事件'],
   ['研究记录', '研究记录'],
 ] as const
@@ -39,9 +37,8 @@ function resolve(route: string): { page: string; extra: string; brief?: Brief } 
   if (route === '历史简报' || route === '研究记录') return { page: '研究记录', extra: '' }
   if (route === '行业研究') return { page: '行业研究', extra: formalIndustries()[0]?.id ?? 'slot-1' }
   if (route.startsWith('行业/')) return { page: '行业研究', extra: route.slice(3) }
-  if (route === '股票观察名单') return { page: '股票观察名单', extra: '' }
-  if (route === '个股研究') return { page: '个股研究', extra: ashareMentions()[0]?.symbol ?? '' }
-  if (route.startsWith('股票/')) return { page: '个股研究', extra: route.slice(3) }
+  if (route === '股票观察名单' || route === '个股研究' || route === '观察名单') return { page: '观察名单', extra: '' }
+  if (route.startsWith('股票/')) return { page: '观察名单', extra: route.slice(3) }
   if (route === '市场行情') return { page: '市场行情', extra: '' }
   if (route.includes('样本 ')) return { page: '演示个股', extra: route }
   const brief = findBrief(route)
@@ -52,10 +49,12 @@ function resolve(route: string): { page: string; extra: string; brief?: Brief } 
 export function App() {
   const [route, setRoute] = useState(readRoute)
   const [search, setSearch] = useState('')
+  const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
     const onHash = () => {
       setRoute(readRoute())
+      setMenuOpen(false)
       window.scrollTo(0, 0)
     }
     window.addEventListener('hashchange', onHash)
@@ -64,10 +63,10 @@ export function App() {
 
   const view = resolve(route)
   const brief = view.brief
-  const symbols = [...ashareMentions(), ...usMentions()]
+  const symbols = formalSeats().filter((seat) => seat.name)
   const siteUpdated = briefs[0]?.date ?? '暂无数据'
   const briefDates = [...new Set(briefs.map((item) => item.date))]
-  const currentNav = view.page === '晨报' ? '研究记录' : view.page === '演示个股' ? '行业研究' : view.page
+  const currentNav = view.page === '演示个股' ? '行业研究' : view.page
 
   useEffect(() => {
     const header = document.querySelector('header')
@@ -87,8 +86,8 @@ export function App() {
           onSubmit={(event) => {
             event.preventDefault()
             const text = search.trim().toLowerCase()
-            const hit = symbols.find((item) => item.symbol.toLowerCase() === text || item.name.toLowerCase() === text || item.name.includes(search.trim()))
-            location.hash = encodeURIComponent(hit ? `股票/${hit.symbol}` : '股票观察名单')
+            const hit = symbols.find((item) => item.symbol?.toLowerCase() === text || item.name?.toLowerCase() === text || item.name?.includes(search.trim()))
+            location.hash = encodeURIComponent(hit ? `股票/${hit.symbol ?? hit.name}` : '观察名单')
           }}
         >
           <input
@@ -102,13 +101,19 @@ export function App() {
           <button type="submit">搜索</button>
           <datalist id="symbol-list">
             {symbols.map((item) => (
-              <option key={item.symbol} value={item.symbol}>
+              <option key={item.key} value={item.symbol ?? item.name ?? ''}>
                 {item.name}
               </option>
             ))}
           </datalist>
         </form>
         <div className="top-tools">
+          <a className="brand" href={hashHref('市场总览')}>
+            StockResearch
+          </a>
+          <button type="button" className="nav-toggle" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
+            菜单
+          </button>
           <label className="top-field">
             <span>晨报修订</span>
             <select
@@ -129,7 +134,7 @@ export function App() {
             </select>
           </label>
           <div className="version-box">
-            <small>网站更新</small>
+            <small>更新日期</small>
             <strong>{siteUpdated}</strong>
           </div>
           <label className="top-field">
@@ -155,10 +160,7 @@ export function App() {
         </div>
       </header>
       <div className="app-shell">
-        <nav className="side-nav" aria-label="页面">
-          <a className="brand" href={hashHref('市场总览')}>
-            StockResearch
-          </a>
+        <nav className={`side-nav${menuOpen ? ' open' : ''}`} aria-label="页面">
           {NAV.map(([label, target]) => (
             <a key={label} className={currentNav === label ? 'active' : ''} href={hashHref(target)}>
               {label}
@@ -169,8 +171,7 @@ export function App() {
         {view.page === '市场总览' && <Overview />}
         {view.page === '晨报' && brief && <BriefLayout report={brief} />}
         {view.page === '行业研究' && <IndustryPage name={view.extra} />}
-        {view.page === '股票观察名单' && <WatchPage />}
-        {view.page === '个股研究' && <StockPage symbol={view.extra} />}
+        {view.page === '观察名单' && <WatchPage symbol={view.extra} />}
         {view.page === '新闻与事件' && <EventsPage />}
         {view.page === '研究记录' && <Archive />}
         {view.page === '市场行情' && <DemoPulse />}

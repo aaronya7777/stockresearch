@@ -1,27 +1,23 @@
 import { useMemo, useState } from 'react'
 import { BriefView } from './BriefView'
 import { PulseChart } from './PulseChart'
-import { briefs, briefPath } from '../data/briefs'
-import { CLUES, NEWS, PULSE_NAMES, hashHref } from '../data/pulse'
+import { briefPath, briefs } from '../data/briefs'
+import { NEWS, PULSE_NAMES, hashHref } from '../data/pulse'
 import {
   BREADTH,
   CORE_METRICS,
   EVENTS,
   FORMAL_LIST_NOTE,
   MARKET_STATUS,
-  REVIEWS,
   SUMMARY,
   TURNOVER,
-  ashareMentions,
   findMention,
   signed,
 } from '../research/catalog'
-import type { ListQuery, ListRow, MentionSort, MentionUniverse } from '../research/model'
-import { eventsForMention, financialsFor, formalIndustries, queryEvents, queryRows, querySeats, quoteFor, scoreFor, valuationFor } from '../research/store'
-import briefR2 from '../data/2026-12-02-r2.json'
+import type { ListRow } from '../research/model'
+import { findFormalSeat, formalSeats, type FormalSeat } from '../research/formalList'
+import { eventsForMention, financialsFor, formalIndustries, queryEvents, querySeats, quoteFor, scoreFor, valuationFor } from '../research/store'
 import type { Brief } from '../types'
-
-const latest = briefR2 as Brief
 
 function Pct({ value }: { value: number | null }) {
   if (value == null) return <span className="muted">暂无数据</span>
@@ -84,86 +80,7 @@ export function Overview() {
 
       <section className="prose">
         <h2>市场摘要</h2>
-        <Kind kind={SUMMARY.kind} />
         <p>{SUMMARY.text}</p>
-      </section>
-
-      <section>
-        <div className="sectionhead">
-          <h2>重大新闻与事件</h2>
-          <a href={hashHref('新闻与事件')}>查看更多</a>
-        </div>
-        <EventList items={EVENTS.slice(0, 5)} />
-      </section>
-
-      <section>
-        <h2>行业观察</h2>
-        <p className="note">{FORMAL_LIST_NOTE} 行业涨跌未接入，空名额不填假数。</p>
-        <div className="industry-grid">
-          {formalIndustries().map((slot) => (
-            <a key={slot.id} className="industry-card" href={hashHref(`行业/${slot.id}`)}>
-              <b>待确认</b>
-              <span>行业名额 {slot.index}/6 · 暂无数据</span>
-              <span>正式名单 0/10</span>
-              <small>最值得关注的变化：暂无数据</small>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      <section>
-        <h2>重点股票</h2>
-        <p className="note">这些名字来自晨报记录，用来说明为什么被看，不是正式 10 只名单。</p>
-        <div className="focus-list">
-          {ashareMentions()
-            .slice(0, 5)
-            .map((item) => (
-              <a key={item.symbol} href={hashHref(`股票/${item.symbol}`)}>
-                <b>
-                  {item.name} {item.symbol}
-                </b>
-                <Pct value={item.changePct} />
-                <span>
-                  {item.why} · 晨报记录 · 待确认
-                </span>
-              </a>
-            ))}
-        </div>
-      </section>
-
-      <section>
-        <h2>复核与待确认</h2>
-        <ul className="reviews">
-          {REVIEWS.map((item) => (
-            <li key={item.id}>
-              <b>{item.title}</b>
-              <Kind kind={item.state} />
-              <p>{item.detail}</p>
-            </li>
-          ))}
-        </ul>
-        <p className="note">AI 建议和正式名单变更分开。没有确认动作，因为确认必须由你作出，页面上不放一个会假装生效的按钮。</p>
-      </section>
-
-      <section className="layout">
-        <div>
-          <h2>当前晨报</h2>
-          <BriefView report={latest} />
-        </div>
-        <aside>
-          <h2>晨报修订</h2>
-          <div className="rev-switch">
-            {briefs.map((item) => (
-              <a key={item.id} className={item.id === latest.id ? 'active' : ''} href={hashHref(briefPath(item))}>
-                {item.date} · r{item.revision}
-              </a>
-            ))}
-          </div>
-          <h2>今日研究线索</h2>
-          {CLUES.map((clue) => (
-            <p key={clue}>{clue}</p>
-          ))}
-        </aside>
       </section>
     </>
   )
@@ -316,108 +233,87 @@ function NameTable({ rows }: { rows: ListRow[] }) {
   )
 }
 
-export function WatchPage() {
+export function WatchPage({ symbol }: { symbol: string }) {
   const [query, setQuery] = useState('')
-  const [cardView, setCardView] = useState(false)
-  const [universe, setUniverse] = useState<MentionUniverse>('ashare-brief')
-  const [sort, setSort] = useState<MentionSort>('as-listed')
-  const [descending, setDescending] = useState(false)
-  const listQuery: ListQuery = { universe, text: query, sort, descending }
-  const rows = queryRows(listQuery)
-  const formalEmpty = universe === 'formal' && rows.every((row) => row.symbol == null)
+  const selected = findFormalSeat(symbol)
+  const rows = formalSeats().filter((seat) => {
+    const text = query.trim().toLowerCase()
+    if (!text) return true
+    return `${seat.name ?? ''}${seat.symbol ?? ''}${seat.industry ?? ''}`.toLowerCase().includes(text)
+  })
+  const detailOpen = Boolean(symbol)
   return (
-    <section>
-      <h1>股票观察名单</h1>
-      <p className="note">{FORMAL_LIST_NOTE}</p>
-      <div className="tools">
-        <select aria-label="名单范围" value={universe} onChange={(event) => setUniverse(event.target.value as MentionUniverse)}>
-          <option value="ashare-brief">A 股晨报记录</option>
-          <option value="us-comp">美股对标（不占名额）</option>
-          <option value="formal">正式名单（待确认）</option>
-        </select>
-        <select aria-label="排序" value={sort} onChange={(event) => setSort(event.target.value as MentionSort)}>
-          <option value="as-listed">记录顺序</option>
-          <option value="change">涨跌幅</option>
-          <option value="name">名称</option>
-        </select>
-        <button type="button" onClick={() => setDescending((value) => !value)}>
-          {descending ? '降序' : '升序'}
-        </button>
-        <input aria-label="搜索公司" placeholder="名称或代码" value={query} onChange={(event) => setQuery(event.target.value)} />
-        <button type="button" onClick={() => setCardView((value) => !value)}>
-          {cardView ? '表格视图' : '卡片视图'}
-        </button>
-      </div>
-      {formalEmpty ? (
-        <p className="note">
-          60 个名额均待确认，材料未到。当前筛选命中 {rows.length} 个空名额。排序已接到名单接口（
-          {sort === 'name' ? '名称' : sort === 'change' ? '涨跌幅' : '记录顺序'} · {descending ? '降序' : '升序'}），没有填入股票，暂不评分。
-        </p>
-      ) : cardView ? (
-        <div className="cards">
-          {rows.map((row) => (
-            <a key={row.key} href={hashHref(row.href ?? '股票观察名单')}>
-              <b>
-                {row.name} {row.symbol}
-              </b>
-              <small>
-                {row.badge} · {row.changeLabel} · {row.scoreLabel}
-              </small>
-            </a>
-          ))}
+    <section className={`watch-split${detailOpen ? ' detail-open' : ''}`}>
+      <div className="watch-list">
+        <h1>观察名单</h1>
+        <p className="note">{FORMAL_LIST_NOTE}</p>
+        <input aria-label="筛选名单" placeholder="名称、代码或行业" value={query} onChange={(event) => setQuery(event.target.value)} />
+        <div className="table-wrap">
+          <table className="watch-table">
+            <thead>
+              <tr>
+                <th>名称</th>
+                <th>代码</th>
+                <th>行业</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((seat) => (
+                <tr
+                  key={seat.key}
+                  className={selected?.key === seat.key ? 'selected' : ''}
+                  onClick={() => {
+                    location.hash = encodeURIComponent(`股票/${seat.symbol ?? seat.name ?? seat.key}`)
+                  }}
+                >
+                  <td>{seat.name ?? '暂无数据'}</td>
+                  <td className="num">{seat.symbol ?? '暂无数据'}</td>
+                  <td>{seat.industry ?? '暂无数据'}{seat.order ? ` · 第 ${seat.order} 只` : ''}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-      ) : (
-        <MentionTable rows={rows} />
-      )}
-      {rows.length === 0 && <p>没有匹配的公司。</p>}
+        {rows.length === 0 && <p>没有匹配的公司。</p>}
+      </div>
+      <div className="watch-detail">
+        <button type="button" className="back-list" onClick={() => (location.hash = encodeURIComponent('观察名单'))}>
+          返回列表
+        </button>
+        <FormalDetail seat={selected ?? null} missingSymbol={Boolean(symbol) && !selected} />
+      </div>
     </section>
   )
 }
 
-function MentionTable({ rows }: { rows: ListRow[] }) {
+function FormalDetail({ seat, missingSymbol }: { seat: FormalSeat | null; missingSymbol: boolean }) {
+  if (!seat) {
+    return (
+      <article>
+        <h1>{missingSymbol ? '暂无数据' : '观察名单'}</h1>
+        <p>{missingSymbol ? '这只股票不在正式名单里。晨报演示名和北交所演示名不写入正式名单。' : '从左侧列表选择一只股票。'}</p>
+      </article>
+    )
+  }
   return (
-    <div className="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>名称 / 代码</th>
-            <th>最新价</th>
-            <th>涨跌幅</th>
-            <th>综合评分 / 60</th>
-            <th>六维</th>
-            <th>评级</th>
-            <th>估值</th>
-            <th>为什么被看</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.key}>
-              <td>
-                {row.href ? (
-                  <a href={hashHref(row.href)}>
-                    {row.name}
-                    <br />
-                    <code>{row.symbol}</code>
-                  </a>
-                ) : (
-                  row.name
-                )}
-                <br />
-                <Kind kind={row.badge} />
-              </td>
-              <td>{row.priceLabel}</td>
-              <td>{row.changePct == null ? row.changeLabel : <Pct value={row.changePct} />}</td>
-              <td>{row.scoreLabel}</td>
-              <td>{row.dimensionsLabel}</td>
-              <td>{row.ratingLabel}</td>
-              <td>{row.valuationLabel}</td>
-              <td>{row.why}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <article>
+      <h1>{seat.name ?? '暂无数据'}</h1>
+      <div className="metric-grid">
+        <article className="metric">
+          <small>代码</small>
+          <strong className="num">{seat.symbol ?? '暂无数据'}</strong>
+        </article>
+        <article className="metric">
+          <small>行业</small>
+          <strong>{seat.industry ?? '暂无数据'}</strong>
+        </article>
+        <article className="metric">
+          <small>最新价</small>
+          <strong className="num">暂无数据</strong>
+        </article>
+      </div>
+      <p>财务、估值与评分暂无数据，暂不评分。没有把缺失项记成 0。</p>
+    </article>
   )
 }
 
@@ -436,7 +332,7 @@ export function StockPage({ symbol }: { symbol: string }) {
         <h1>个股研究</h1>
         <p>没有这份代码的晨报记录。正式名单仍待确认，这里不临时补一只股票。</p>
         <p>最新价：暂无数据。综合评分：{score.status}。</p>
-        <a href={hashHref('股票观察名单')}>返回观察名单</a>
+        <a href={hashHref('观察名单')}>返回观察名单</a>
       </section>
     )
   }
@@ -510,7 +406,7 @@ export function StockPage({ symbol }: { symbol: string }) {
       {tab === '新闻与重大事件' && <EventList items={eventsForMention(item.symbol, item.name, item.theme)} />}
       {tab === '研究历史' && (
         <p>
-          目前只有 2026-12-02 晨报 r1 与 r2。<a href={hashHref(briefPath(latest))}>打开 r2</a>
+          归档在<a href={hashHref('研究记录')}>研究记录</a>。
         </p>
       )}
     </section>
@@ -527,9 +423,6 @@ export function Archive() {
           {item.date}　{item.title} · 修订 {item.revision}
         </a>
       ))}
-      <a className="archive" href={hashHref('2026-12-02')}>
-        2026.12.02　市场研究晨报　›
-      </a>
     </section>
   )
 }
@@ -605,19 +498,5 @@ export function DemoStock({ name }: { name: string }) {
 }
 
 export function BriefLayout({ report }: { report: Brief }) {
-  return (
-    <div className="layout">
-      <BriefView report={report} />
-      <aside>
-        <h2>晨报修订</h2>
-        <div className="rev-switch">
-          {briefs.map((item) => (
-            <a key={item.id} className={item.id === report.id ? 'active' : ''} href={hashHref(briefPath(item))}>
-              {item.date} · r{item.revision}
-            </a>
-          ))}
-        </div>
-      </aside>
-    </div>
-  )
+  return <BriefView report={report} />
 }

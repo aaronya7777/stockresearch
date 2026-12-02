@@ -75,7 +75,7 @@ export const BREADTH = {
 }
 
 export const FORMAL_LIST_NOTE =
-  '正式观察名单只收沪深北 A 股，六个行业各 10 只。ChatGPT 与 Gemini 的材料还没到，名单未确认，页面不锁定任何名称。'
+  '正式名单 60 只。已写入的只有比亚迪（只在新能源）和消费第 8 只安井食品 603345.SH。其余席位名称不在本仓库，显示暂无数据。晨报演示名和北交所演示名不进入正式名单。'
 
 const CNFIN = 'https://www.cnfin.com/gs-lb/detail/20261201/4502789_1.html'
 const AP = 'https://apnews.com/article/wall-street-stocks-dow-nasdaq-75aba9fb5759b3e8046092cf4f69f3f3'

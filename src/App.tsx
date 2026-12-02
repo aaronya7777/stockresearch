@@ -59,14 +59,14 @@ export function App() {
 
   const [entered, setEntered] = useState(false)
   const [arriving, setArriving] = useState(false)
-  const enter = () => setArriving(true)
+  const [surname, setSurname] = useState('')
   useEffect(() => {
     if (!arriving) return
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
     const timer = window.setTimeout(() => {
 
     setEntered(true)
-    }, reduced ? 0 : 850)
+    }, 1250)
     return () => window.clearTimeout(timer)
   }, [arriving])
 
@@ -101,24 +101,18 @@ export function App() {
     return (
       <main className="welcome panel">
         <img src={brandDesktop} alt="StockResearch · 市场研究晨报" />
-        <h1>欢迎蔡女士</h1>
+        <h1 aria-live="polite">{arriving ? '欢迎，' + surname.trim() + '女士' : '请输入您的姓氏'}</h1>
         {arriving && <svg className="arrival-line" aria-hidden="true" viewBox="0 0 240 84"><path pathLength="1" d="M5 74 L39 56 L58 63 L92 37 L115 47 L147 25 L168 33 L205 13 L235 5" /></svg>}
-        {!arriving && <>
-        <p>StockResearch · 个人研究记录。这里不核验账号。</p>
-        <form
-          onSubmit={(event) => {
+        {!arriving && (
+          <form onSubmit={(event) => {
             event.preventDefault()
-            enter()
-          }}
-        >
-          <button type="submit">进入</button>
-        </form>
-        <p>
-          <button type="button" onClick={enter}>
-            跳过，直接浏览
-          </button>
-        </p>
-        </>}
+            if (surname.trim()) setArriving(true)
+          }}>
+            <label>姓氏 <input autoComplete="off" value={surname} required
+              placeholder="如：陈" onChange={(event) => setSurname(event.target.value)} /></label>
+            <p><button type="submit" disabled={!surname.trim()}>进入晨报</button></p>
+          </form>
+        )}
       </main>
     )
   }

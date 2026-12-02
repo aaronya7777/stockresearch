@@ -57,14 +57,14 @@ export function App() {
   const [route, setRoute] = useState(readRoute)
   const [search, setSearch] = useState('')
 
-  const [entered, setEntered] = useState(() => sessionStorage.getItem('stockresearch-browse') === '1')
+  const [entered, setEntered] = useState(false)
   const [arriving, setArriving] = useState(false)
   const enter = () => setArriving(true)
   useEffect(() => {
     if (!arriving) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const timer = window.setTimeout(() => {
-    sessionStorage.setItem('stockresearch-browse', '1')
+
     setEntered(true)
     }, reduced ? 0 : 850)
     return () => window.clearTimeout(timer)

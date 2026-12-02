@@ -14,11 +14,11 @@ interface BarChartProps {
   emphasize?: string[]
 }
 
-const UP = '#ae493b'
-const DOWN = '#107351'
-const INK = '#18382f'
-const AXIS = '#9aada4'
-const FONT = '12px "Segoe UI", "Microsoft YaHei", sans-serif'
+const UP = '#C1392B'
+const DOWN = '#1F6E49'
+const INK = '#1A1C1F'
+const AXIS = '#CDD0CB'
+const FONT = '12px "IBM Plex Sans", "Noto Sans SC", sans-serif'
 
 export function BarChart({ items, mode, format, ariaLabel, emphasize = [] }: BarChartProps) {
   const ref = useRef<HTMLDivElement>(null)
@@ -98,12 +98,12 @@ export function BarChart({ items, mode, format, ariaLabel, emphasize = [] }: Bar
         }))
         zr.add(new Rect({
           shape: { x: labelW, y: mid - barH / 2, width: Math.max(len, 1), height: barH, r: 2 },
-          style: { fill: UP },
+          style: { fill: "#1B3654" },
         }))
         zr.add(new Text({
           x: labelW + len + 6,
           y: mid,
-          style: { text: format(item.value), fill: UP, font: FONT, align: 'left', verticalAlign: 'middle' },
+          style: { text: format(item.value), fill: "#1B3654", font: FONT, align: 'left', verticalAlign: 'middle' },
         }))
       })
     }

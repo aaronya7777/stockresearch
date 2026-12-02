@@ -17,14 +17,14 @@ export function PulseChart({ index, days }: { index: number; days: number }) {
         type: 'category',
         boundaryGap: false,
         data: series.map((_, offset) => `样本 ${91 - days + offset}`),
-        axisLabel: { color: '#72827d' },
-        axisLine: { lineStyle: { color: '#d2ded8' } },
+        axisLabel: { color: '#5F656D' },
+        axisLine: { lineStyle: { color: '#CDD0CB' } },
       },
       yAxis: {
         type: 'value',
         scale: true,
         splitNumber: 4,
-        splitLine: { lineStyle: { color: '#e3ebe6', type: 'dashed' } },
+        splitLine: { lineStyle: { color: '#E3E4E1', type: 'dashed' } },
       },
       dataZoom: [{ type: 'inside' }, { height: 12, bottom: 0, showDetail: false }],
       series: [
@@ -32,10 +32,10 @@ export function PulseChart({ index, days }: { index: number; days: number }) {
           type: 'line',
           data: series,
           showSymbol: false,
-          lineStyle: { color: '#087560', width: 2.5 },
+          lineStyle: { color: '#1B3654', width: 2.5 },
           areaStyle: {
             color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-              { offset: 0, color: '#90c8b3' },
+              { offset: 0, color: '#E8EEF4' },
               { offset: 1, color: '#ffffff' },
             ]),
           },

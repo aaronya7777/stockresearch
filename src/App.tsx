@@ -1,3 +1,11 @@
+import brandDesktop from './visual/lockup-horizontal-cn.svg'
+import brandMobile from './visual/lockup-horizontal.svg'
+import menuIcon from './visual/menu.svg'
+import overviewIcon from './visual/nav-overview.svg'
+import industryIcon from './visual/nav-industry.svg'
+import watchIcon from './visual/nav-watchlist.svg'
+import newsIcon from './visual/nav-news.svg'
+import notesIcon from './visual/nav-notes.svg'
 import { useEffect, useState } from 'react'
 import { ToolsDrawer } from './components/ToolsDrawer'
 import {
@@ -18,11 +26,11 @@ import type { Brief } from './types'
 const DISCLAIMER = '本晨报仅作公开市场数据整理与研究方法演示，不构成任何证券投资建议'
 
 const NAV = [
-  ['市场总览', '市场总览'],
-  ['行业研究', '行业研究'],
-  ['观察名单', '观察名单'],
-  ['新闻与事件', '新闻与事件'],
-  ['研究记录', '研究记录'],
+  ['市场总览', '市场总览', overviewIcon],
+  ['行业研究', '行业研究', industryIcon],
+  ['观察名单', '观察名单', watchIcon],
+  ['新闻与事件', '新闻与事件', newsIcon],
+  ['研究记录', '研究记录', notesIcon],
 ] as const
 
 function readRoute(): string {
@@ -80,12 +88,13 @@ export function App() {
     const observer = new ResizeObserver(sync)
     observer.observe(header)
     return () => observer.disconnect()
-  }, [])
+  }, [entered])
 
   if (!entered) {
     return (
-      <main>
-        <h1>欢迎蔡女士</h1>
+      <main className="welcome panel">
+        <img src={brandDesktop} alt="StockResearch · 市场研究晨报" />
+        <h1>欢迎</h1>
         <p>StockResearch · 个人研究记录。这里不核验账号。</p>
         <form
           onSubmit={(event) => {
@@ -111,7 +120,7 @@ export function App() {
           className="top-search"
           onSubmit={(event) => {
             event.preventDefault()
-            const hit = findFormalSeat(search) ?? symbols.find((item) => item.name.includes(search.trim()))
+            const hit = findFormalSeat(search) ?? symbols.find((item) => Boolean(search.trim()) && item.name.includes(search.trim()))
             location.hash = encodeURIComponent(hit ? `股票/${hit.symbol ?? hit.name}` : '观察名单')
           }}
         >
@@ -134,10 +143,10 @@ export function App() {
         </form>
         <div className="top-tools">
           <a className="brand" href={hashHref('市场总览')}>
-            StockResearch
+            <picture><source media="(max-width: 900px)" srcSet={brandMobile} /><img src={brandDesktop} alt="StockResearch · 市场研究晨报" /></picture>
           </a>
-          <button type="button" className="nav-toggle" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
-            菜单
+          <button type="button" className="nav-toggle" aria-controls="site-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
+            <img src={menuIcon} alt="" />菜单
           </button>
           <label className="top-field">
             <span>晨报修订</span>
@@ -185,10 +194,10 @@ export function App() {
         </div>
       </header>
       <div className="app-shell">
-        <nav className={`side-nav${menuOpen ? ' open' : ''}`} aria-label="页面">
-          {NAV.map(([label, target]) => (
+        <nav id="site-navigation" className={`side-nav${menuOpen ? ' open' : ''}`} aria-label="页面">
+          {NAV.map(([label, target, icon]) => (
             <a key={label} className={currentNav === label ? 'active' : ''} href={hashHref(target)}>
-              {label}
+              <img src={icon} alt="" />{label}
             </a>
           ))}
         </nav>

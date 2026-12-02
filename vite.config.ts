@@ -31,7 +31,7 @@ function pagesRoot(): Plugin {
       cpSync(distAssets, assets, { recursive: true })
       copyFileSync(distIndex, indexHtml)
       const published = readFileSync(indexHtml, 'utf8')
-      const assetMatch = published.match(/\/stockresearch\/assets\/[^"]+/)
+      const assetMatch = published.match(/\/stockresearch\/assets\/[^"]+\.js(?=")/)
       if (!assetMatch) throw new Error('published index.html has no asset reference')
       const assetPath = resolve(root, assetMatch[0].replace('/stockresearch/', ''))
       const js = readFileSync(assetPath, 'utf8')

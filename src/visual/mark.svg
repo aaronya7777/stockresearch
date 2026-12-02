@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" role="img" aria-label="StockResearch mark">
+  <rect x="2" y="2" width="28" height="28" rx="5" fill="#1B3654"/>
+  <path d="M10 9 V23" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="butt"/>
+  <path d="M15.25 11.25 H24" stroke="#FFFFFF" stroke-width="2" stroke-linecap="butt"/>
+  <path d="M15.25 16 H22.25" stroke="#FFFFFF" stroke-width="2" stroke-linecap="butt"/>
+  <path d="M15.25 20.75 H19.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="butt"/>
+</svg>

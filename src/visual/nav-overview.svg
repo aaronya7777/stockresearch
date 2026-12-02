@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" role="img" aria-label="市场总览" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 24px grid, 1.5px stroke, round caps/joins, 2px padding. currentColor. -->
+  <rect x="3.5" y="3.5" width="7.25" height="7.25" rx="1.25"/>
+  <rect x="13.25" y="3.5" width="7.25" height="7.25" rx="1.25"/>
+  <rect x="3.5" y="13.25" width="7.25" height="7.25" rx="1.25"/>
+  <rect x="13.25" y="13.25" width="7.25" height="7.25" rx="1.25"/>
+</svg>

@@ -1,3 +1,4 @@
+import noDataArt from '../visual/no-data.svg'
 import { useState } from 'react'
 import { BriefView } from './BriefView'
 import { PulseChart } from './PulseChart'
@@ -327,7 +328,7 @@ export function WatchPage({ symbol }: { symbol: string }) {
                         }}
                       >
                         <td>
-                          {seat.name}
+                          <a href={hashHref(`股票/${seat.symbol}`)}>{seat.name}</a>
                           <br />
                           <small>{seat.facts.length > 0 ? `已复核 ${seat.facts.length} 项` : '财务暂无数据'}</small>
                         </td>
@@ -355,7 +356,8 @@ export function WatchPage({ symbol }: { symbol: string }) {
 function FormalDetail({ seat, missingSymbol }: { seat: FormalSeat | null; missingSymbol: boolean }) {
   if (!seat) {
     return (
-      <article>
+      <article className="watch-empty">
+        <img src={noDataArt} alt="" />
         <h1>{missingSymbol ? '暂无数据' : '观察名单'}</h1>
         <p>{missingSymbol ? '这只股票不在正式名单里。晨报演示名和北交所演示名不写入正式名单。' : '从左侧列表选择一只股票。'}</p>
       </article>

@@ -65,23 +65,23 @@ export function App() {
   const view = resolve(route)
   const brief = view.brief
   const symbols = [...ashareMentions(), ...usMentions()]
+  const siteUpdated = briefs[0]?.date ?? '暂无数据'
+  const briefDates = [...new Set(briefs.map((item) => item.date))]
+  const currentNav = view.page === '晨报' ? '研究记录' : view.page === '演示个股' ? '行业研究' : view.page
+
+  useEffect(() => {
+    const header = document.querySelector('header')
+    if (!header) return
+    const sync = () => document.documentElement.style.setProperty('--header-h', `${header.getBoundingClientRect().height}px`)
+    sync()
+    const observer = new ResizeObserver(sync)
+    observer.observe(header)
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <>
       <header>
-        <a className="brand" href={hashHref('市场总览')}>
-          StockResearch
-        </a>
-        <nav>
-          {NAV.map(([label, target]) => {
-            const current = view.page === '晨报' ? '研究记录' : view.page === '演示个股' ? '行业研究' : view.page
-            return (
-              <a key={label} className={current === label ? 'active' : ''} href={hashHref(target)}>
-                {label}
-              </a>
-            )
-          })}
-        </nav>
         <form
           className="top-search"
           onSubmit={(event) => {
@@ -108,27 +108,64 @@ export function App() {
             ))}
           </datalist>
         </form>
-        <span className="data-status">非实时 · 2026-12-01 收盘</span>
-        <select
-          className="rev-select"
-          aria-label="晨报日期与修订"
-          value={brief ? briefPath(brief) : ''}
-          onChange={(event) => {
-            if (event.target.value) location.hash = encodeURIComponent(event.target.value)
-          }}
-        >
-          <option value="" disabled>
-            晨报修订
-          </option>
-          {briefs.map((item) => (
-            <option key={item.id} value={briefPath(item)}>
-              {item.date} r{item.revision}
-            </option>
-          ))}
-        </select>
-        <ToolsDrawer />
+        <div className="top-tools">
+          <label className="top-field">
+            <span>晨报修订</span>
+            <select
+              aria-label="晨报修订"
+              value={brief ? briefPath(brief) : ''}
+              onChange={(event) => {
+                if (event.target.value) location.hash = encodeURIComponent(event.target.value)
+              }}
+            >
+              <option value="" disabled>
+                选择修订
+              </option>
+              {briefs.map((item) => (
+                <option key={item.id} value={briefPath(item)}>
+                  {item.date} r{item.revision}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div className="version-box">
+            <small>网站更新</small>
+            <strong>{siteUpdated}</strong>
+          </div>
+          <label className="top-field">
+            <span>历史简报</span>
+            <select
+              aria-label="历史简报"
+              value={brief?.date ?? ''}
+              onChange={(event) => {
+                if (event.target.value) location.hash = encodeURIComponent(event.target.value)
+              }}
+            >
+              <option value="" disabled>
+                选择日期
+              </option>
+              {briefDates.map((date) => (
+                <option key={date} value={date}>
+                  {date}
+                </option>
+              ))}
+            </select>
+          </label>
+          <ToolsDrawer />
+        </div>
       </header>
-      <main>
+      <div className="app-shell">
+        <nav className="side-nav" aria-label="页面">
+          <a className="brand" href={hashHref('市场总览')}>
+            StockResearch
+          </a>
+          {NAV.map(([label, target]) => (
+            <a key={label} className={currentNav === label ? 'active' : ''} href={hashHref(target)}>
+              {label}
+            </a>
+          ))}
+        </nav>
+        <main>
         {view.page === '市场总览' && <Overview />}
         {view.page === '晨报' && brief && <BriefLayout report={brief} />}
         {view.page === '行业研究' && <IndustryPage name={view.extra} />}
@@ -141,7 +178,8 @@ export function App() {
         <footer>
           <p>{DISCLAIMER}</p>
         </footer>
-      </main>
+        </main>
+      </div>
     </>
   )
 }

@@ -16,8 +16,6 @@ export function briefPath(brief: Brief): string {
 export function findBrief(route: string): Brief | undefined {
   const exact = briefs.find((brief) => briefPath(brief) === route)
   if (exact) return exact
-  if (route === '晨报总览' || route === '2026-12-02') {
-    return briefs.find((brief) => brief.date === '2026-12-02') ?? briefs[0]
-  }
-  return undefined
+  if (route === '晨报总览') return briefs[0]
+  return briefs.find((brief) => brief.date === route)
 }

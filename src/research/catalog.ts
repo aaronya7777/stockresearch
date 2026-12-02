@@ -48,17 +48,22 @@ export const MARKET_STATUS = {
   note: '下列点位来自晨报整理的上一交易日收盘，不是实时行情。北证指数、全市场涨跌家数未接入。',
 }
 
+const INDEX_ORDER = ['上证指数', '深证成指', '创业板指', '纳斯达克', '标普500', '道琼斯', '费城半导体']
+
 export const CORE_METRICS: MarketMetric[] = [
-  ...(brief.indices ?? [])
-    .filter((item) => ['上证指数', '深证成指', '创业板指'].includes(item.name))
-    .map((item) => ({
-      name: item.name,
-      close: formatClose(item),
-      changePct: item.changePct,
-      kind: '晨报记录' as const,
-    })),
+  ...INDEX_ORDER.map((name) => {
+    const item = (brief.indices ?? []).find((quote) => quote.name === name)
+    if (!item) return { name, close: null, changePct: null, kind: '暂无数据' as const }
+    return { name, close: formatClose(item), changePct: item.changePct, kind: '晨报记录' as const }
+  }),
   { name: '北证50', close: null, changePct: null, kind: '暂无数据' },
 ]
+
+export const BRIEF_POINTS = (brief.sections ?? []).map((section) => ({
+  title: section.title,
+  text: `${section.body.split('。')[0]}。`,
+  source: section.source ?? null,
+}))
 
 export const TURNOVER = {
   label: '沪深成交额',

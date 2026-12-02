@@ -1,10 +1,12 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { BriefView } from './BriefView'
 import { PulseChart } from './PulseChart'
 import { briefPath, briefs } from '../data/briefs'
-import { NEWS, PULSE_NAMES, hashHref } from '../data/pulse'
+import briefR2 from '../data/2026-12-02-r2.json'
+import { PULSE_NAMES, hashHref } from '../data/pulse'
 import {
   BREADTH,
+  BRIEF_POINTS,
   CORE_METRICS,
   EVENTS,
   FORMAL_LIST_NOTE,
@@ -14,10 +16,18 @@ import {
   findMention,
   signed,
 } from '../research/catalog'
-import type { ListRow } from '../research/model'
 import { findFormalSeat, formalIndustryList, formalSeats, type FormalSeat } from '../research/formalList'
-import { eventsForMention, financialsFor, queryEvents, quoteFor, scoreFor, valuationFor } from '../research/store'
+import { eventsForMention, financialsFor, quoteFor, scoreFor, valuationFor } from '../research/store'
 import type { Brief } from '../types'
+
+const latestBrief = briefR2 as Brief
+
+function sourceLabel(url: string): string {
+  if (url.includes('cnfin.com')) return '新华财经'
+  if (url.includes('apnews.com')) return '美联社'
+  if (url.includes('cninfo.com.cn') || url.includes('szse.cn')) return '官方报告'
+  return '来源网页'
+}
 
 function Pct({ value }: { value: number | null }) {
   if (value == null) return <span className="muted">暂无数据</span>
@@ -82,6 +92,27 @@ export function Overview() {
       <section className="prose">
         <h2>市场摘要</h2>
         <p>{SUMMARY.text}</p>
+        <p>{latestBrief.marketOverview?.usStock}</p>
+      </section>
+      <section>
+        <h2>今日要点</h2>
+        <div className="event-list">
+          {BRIEF_POINTS.map((point) => (
+            <article key={point.title} className="event">
+              <h3>
+                {point.source ? (
+                  <a href={point.source} target="_blank" rel="noopener noreferrer">
+                    {point.title}
+                  </a>
+                ) : (
+                  <a href={hashHref(briefPath(latestBrief))}>{point.title}</a>
+                )}
+              </h3>
+              <p>{point.text}</p>
+              <p className="meta">{point.source ? sourceLabel(point.source) : '这篇没有单独网页，打开晨报'}</p>
+            </article>
+          ))}
+        </div>
       </section>
     </>
   )
@@ -113,174 +144,159 @@ export function EventList({ items }: { items: typeof EVENTS }) {
 }
 
 export function EventsPage() {
-  const [importance, setImportance] = useState('全部')
-  const [query, setQuery] = useState('')
-  const items = queryEvents(importance, query)
+  const sections = latestBrief.sections ?? []
   return (
     <section>
       <h1>新闻与事件</h1>
-      <p className="note">只收录晨报里已经写明的事件。课堂示例仍标为编辑示例，不是当日新闻。</p>
-      <div className="tools">
-        <select aria-label="重要程度" value={importance} onChange={(event) => setImportance(event.target.value)}>
-          {['全部', '高', '中'].map((item) => (
-            <option key={item}>{item}</option>
-          ))}
-        </select>
-        <input aria-label="搜索事件" placeholder="行业、股票或标题" value={query} onChange={(event) => setQuery(event.target.value)} />
+      <p className="note">标题直接打开来源网页。没有单独网页的，打开晨报原文。</p>
+      <div className="event-list">
+        {sections.map((section) => (
+          <article key={section.title} className="event">
+            <h3>
+              {section.source ? (
+                <a href={section.source} target="_blank" rel="noopener noreferrer">
+                  {section.title}
+                </a>
+              ) : (
+                <a href={hashHref(briefPath(latestBrief))}>{section.title}</a>
+              )}
+            </h3>
+            <p>{section.body}</p>
+            <p className="meta">{section.source ? sourceLabel(section.source) : '这篇没有单独网页，打开晨报'}</p>
+          </article>
+        ))}
       </div>
-      <EventList items={items} />
-      {items.length === 0 && <p>没有匹配的事件。</p>}
-      <h2>编辑示例</h2>
-      {NEWS.map(([topic, title, body]) => (
-        <details key={title}>
-          <summary>
-            <small>{topic}</small>
-            {title}
-          </summary>
-          <p>{body}</p>
-          <Kind kind="演示数据" />
-        </details>
-      ))}
     </section>
   )
 }
 
 export function IndustryPage({ name }: { name: string }) {
   const industries = formalIndustryList()
-  const slot = industries.find((item) => item.id === name)
-  const [query, setQuery] = useState('')
-  const [cardView, setCardView] = useState(false)
-  const [descending, setDescending] = useState(false)
-  const rows = useMemo(() => {
-    const needle = query.trim().toLowerCase()
-    const matched = formalSeats().filter((seat) => seat.industryId === (slot?.id ?? ''))
-    const filtered = needle
-      ? matched.filter((seat) => `${seat.name}${seat.symbol}${seat.code}`.toLowerCase().includes(needle))
-      : matched
-    const ordered = descending ? [...filtered].reverse() : filtered
-    return ordered.map(
-      (seat): ListRow => ({
-        key: seat.symbol,
-        order: seat.order,
-        href: `股票/${seat.symbol}`,
-        name: seat.name,
-        symbol: seat.symbol,
-        priceLabel: '暂无数据',
-        changePct: null,
-        changeLabel: '暂无数据',
-        scoreLabel: '数据不足 / 暂不评分',
-        dimensionsLabel: '暂无数据',
-        ratingLabel: '暂无数据',
-        valuationLabel: '暂无数据',
-        why: '正式观察名单。行情、估值和评分暂无数据。',
-        badge: '待确认',
-        role: '暂无数据',
-      }),
-    )
-  }, [slot?.id, query, descending])
+  const slot = industries.find((item) => item.id === name) ?? industries[0]
+  const stocks = formalSeats().filter((seat) => seat.industryId === slot.id)
+  const choose = (id: string) => {
+    location.hash = encodeURIComponent(`行业/${id}`)
+  }
   return (
     <section>
-      <h1>{slot?.name ?? '暂无数据'}</h1>
-      <p className="note">研究日期沿用晨报 2026-12-02。{FORMAL_LIST_NOTE}</p>
-      <div className="tools">
+      <div className="tabs" role="tablist" aria-label="行业">
         {industries.map((item) => (
-          <a key={item.id} href={hashHref(`行业/${item.id}`)}>
+          <button key={item.id} type="button" className={item.id === slot.id ? 'selected' : ''} onClick={() => choose(item.id)}>
             {item.name}
-          </a>
+          </button>
         ))}
       </div>
-      <div className="split">
-        <article>
-          <h2>行业概览</h2>
-          <p>行业表现：暂无数据</p>
-          <p>产业链位置、驱动因素、主要风险：暂无该行业的已核实材料。</p>
-        </article>
-        <article>
-          <h2>全球对标</h2>
-          <p>暂无该行业已核实的海外对标。美股记录在观察名单里，不占这 10 个名额。</p>
-        </article>
+      <h1>{slot.name}</h1>
+      <p className="note">这一行业 10 只。点名称打开该股。没有复核过的财务仍是暂无数据。</p>
+      <div className="table-wrap">
+        <table className="watch-table">
+          <thead>
+            <tr>
+              <th>名称</th>
+              <th>代码</th>
+              <th>资料</th>
+            </tr>
+          </thead>
+          <tbody>
+            {stocks.map((seat) => (
+              <tr key={seat.symbol} onClick={() => (location.hash = encodeURIComponent(`股票/${seat.symbol}`))}>
+                <td>{seat.name}</td>
+                <td className="num">{seat.symbol}</td>
+                <td>{seat.facts.length > 0 ? `已复核 ${seat.facts.length} 项` : '财务暂无数据'}{seat.pdfUrl ? ' · 有三季报原文' : ''}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
-      <div className="sectionhead">
-        <h2>正式名额</h2>
-        <div className="tools">
-          <input aria-label="搜索名额" placeholder="搜索名称或代码" value={query} onChange={(event) => setQuery(event.target.value)} />
-          <button type="button" onClick={() => setDescending((value) => !value)}>
-            名额{descending ? '降序' : '升序'}
-          </button>
-          <button type="button" onClick={() => setCardView((value) => !value)}>
-            {cardView ? '表格视图' : '卡片视图'}
-          </button>
-        </div>
-      </div>
-      {cardView ? (
-        <div className="cards">
-          {rows.map((row) => (
-            <a key={row.key} href={row.href ? hashHref(row.href) : hashHref(`行业/${slot?.id ?? 'slot-1'}`)}>
-              <b>{row.name}</b>
-              <small>
-                名额 {row.order} · {row.scoreLabel}
-              </small>
+      {stocks
+        .filter((seat) => seat.facts.length > 0 || seat.notes.length > 0 || seat.pdfUrl)
+        .map((seat) => (
+          <article key={seat.symbol}>
+            <h2>
+              {seat.name} <span className="num">{seat.symbol}</span>
+            </h2>
+            {seat.unit && <p>单位：{seat.unit}</p>}
+            {seat.facts.length > 0 && (
+              <div className="table-wrap">
+                <table>
+                  <tbody>
+                    {seat.facts.map((fact) => (
+                      <tr key={fact.label}>
+                        <th>{fact.label}</th>
+                        <td className="num">{fact.value}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            {seat.notes.map((note) => (
+              <p key={note}>{note}</p>
+            ))}
+            {seat.pdfUrl && (
+              <p>
+                <a href={seat.pdfUrl} target="_blank" rel="noopener noreferrer">
+                  三季报原文{seat.pdfDate ? `（${seat.pdfDate}）` : ''}
+                </a>
+              </p>
+            )}
+          </article>
+        ))}
+      {slot.id === 'tech' && (
+        <article>
+          <h2>晨报里的海外对照</h2>
+          <p>不占这 10 个名额。AMD 上涨 8.40%，美光上涨 5.96%。这是晨报记录，不是正式财务。</p>
+          <p>
+            <a href="https://apnews.com/article/wall-street-stocks-dow-nasdaq-75aba9fb5759b3e8046092cf4f69f3f3" target="_blank" rel="noopener noreferrer">
+              美联社
             </a>
-          ))}
-        </div>
-      ) : (
-        <NameTable rows={rows} />
+          </p>
+        </article>
       )}
-      {rows.length === 0 && <p>没有匹配的名额。</p>}
-      <h2>行业结论</h2>
-      <p>数据事实：暂无数据。分析判断和 AI 建议：没有足够材料，不写结论。</p>
+      {slot.id === 'resources' && (
+        <article>
+          <h2>晨报里的板块记录</h2>
+          <p>北方稀土 600111.SH 在 2026-12-01 涨停，净流入 6.79 亿元。这是收盘报道，不是三季报。</p>
+          <p>
+            <a href="https://www.cnfin.com/gs-lb/detail/20261201/4502789_1.html" target="_blank" rel="noopener noreferrer">
+              新华财经
+            </a>
+          </p>
+        </article>
+      )}
     </section>
   )
 }
 
-function NameTable({ rows }: { rows: ListRow[] }) {
-  return (
-    <div className="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>顺序</th>
-            <th>名称</th>
-            <th>代码</th>
-            <th>最新价</th>
-            <th>涨跌幅</th>
-            <th>综合评分 / 60</th>
-            <th>评级</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.key}>
-              <td>{row.order}</td>
-              <td>{row.href ? <a href={hashHref(row.href)}>{row.name}</a> : row.name}</td>
-              <td>{row.symbol ?? '暂无数据'}</td>
-              <td>{row.priceLabel}</td>
-              <td>{row.changePct == null ? row.changeLabel : <Pct value={row.changePct} />}</td>
-              <td>{row.scoreLabel}</td>
-              <td>{row.ratingLabel}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  )
-}
-
 export function WatchPage({ symbol }: { symbol: string }) {
+  const industries = formalIndustryList()
+  const [industryId, setIndustryId] = useState('all')
   const [query, setQuery] = useState('')
   const selected = findFormalSeat(symbol)
+  const activeIndustry = industries.find((item) => item.id === industryId)
   const rows = formalSeats().filter((seat) => {
+    if (industryId !== 'all' && seat.industryId !== industryId) return false
     const text = query.trim().toLowerCase()
     if (!text) return true
-    return `${seat.name ?? ''}${seat.symbol ?? ''}${seat.industry ?? ''}`.toLowerCase().includes(text)
+    return `${seat.name}${seat.symbol}${seat.code}${seat.industry}`.toLowerCase().includes(text)
   })
   const detailOpen = Boolean(symbol)
   return (
     <section className={`watch-split${detailOpen ? ' detail-open' : ''}`}>
       <div className="watch-list">
-        <h1>观察名单</h1>
-        <p className="note">{FORMAL_LIST_NOTE}</p>
-        <input aria-label="筛选名单" placeholder="名称、代码或行业" value={query} onChange={(event) => setQuery(event.target.value)} />
+        <div className="tabs" role="tablist" aria-label="观察名单行业">
+          <button type="button" className={industryId === 'all' ? 'selected' : ''} onClick={() => setIndustryId('all')}>
+            全部
+          </button>
+          {industries.map((item) => (
+            <button key={item.id} type="button" className={industryId === item.id ? 'selected' : ''} onClick={() => setIndustryId(item.id)}>
+              {item.name}
+            </button>
+          ))}
+        </div>
+        <h1>{activeIndustry?.name ?? '观察名单'}</h1>
+        <p className="note">{activeIndustry ? `${activeIndustry.name} 10 只。点一行看详情。` : FORMAL_LIST_NOTE}</p>
+        <input aria-label="筛选名单" placeholder="名称或代码" value={query} onChange={(event) => setQuery(event.target.value)} />
         <div className="table-wrap">
           <table className="watch-table">
             <thead>
@@ -291,19 +307,36 @@ export function WatchPage({ symbol }: { symbol: string }) {
               </tr>
             </thead>
             <tbody>
-              {rows.map((seat) => (
-                <tr
-                  key={seat.key}
-                  className={selected?.key === seat.key ? 'selected' : ''}
-                  onClick={() => {
-                    location.hash = encodeURIComponent(`股票/${seat.symbol ?? seat.name ?? seat.key}`)
-                  }}
-                >
-                  <td>{seat.name ?? '暂无数据'}</td>
-                  <td className="num">{seat.symbol ?? '暂无数据'}</td>
-                  <td>{seat.industry}</td>
-                </tr>
-              ))}
+              {industries
+                .filter((item) => industryId === 'all' || item.id === industryId)
+                .flatMap((item) => {
+                  const group = rows.filter((seat) => seat.industryId === item.id)
+                  if (group.length === 0) return []
+                  return [
+                    industryId === 'all' ? (
+                      <tr key={`${item.id}-label`} className="group">
+                        <th colSpan={3}>{item.name}</th>
+                      </tr>
+                    ) : null,
+                    ...group.map((seat) => (
+                      <tr
+                        key={seat.key}
+                        className={selected?.key === seat.key ? 'selected' : ''}
+                        onClick={() => {
+                          location.hash = encodeURIComponent(`股票/${seat.symbol}`)
+                        }}
+                      >
+                        <td>
+                          {seat.name}
+                          <br />
+                          <small>{seat.facts.length > 0 ? `已复核 ${seat.facts.length} 项` : '财务暂无数据'}</small>
+                        </td>
+                        <td className="num">{seat.symbol}</td>
+                        <td>{seat.industry}</td>
+                      </tr>
+                    )),
+                  ]
+                })}
             </tbody>
           </table>
         </div>

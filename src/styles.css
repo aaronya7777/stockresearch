@@ -82,8 +82,10 @@ header {
 .side-nav a { color: var(--muted); font-size: 14px; line-height: 1.35; padding: 10px 8px; border-radius: 6px; }
 .side-nav a.active { color: var(--accent); background: #e8eef4; box-shadow: inset 3px 0 0 var(--accent); }
 .watch-split { display: grid; grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.3fr); gap: 16px; align-items: start; }
-.watch-table { cursor: pointer; }
+.watch-table { cursor: pointer; table-layout: fixed; width: 100%; }
+.watch-table td, .watch-table th { overflow-wrap: anywhere; }
 .watch-table tr.selected { background: #e8eef4; }
+.watch-table tr.group th { color: var(--ink); background: #e8eef4; }
 .back-list { display: none; margin-bottom: 8px; }
 main { max-width: none; margin: 0; padding: 16px 12px 40px; min-width: 0; }
 section { margin: 0 0 28px; }
@@ -103,8 +105,10 @@ section { margin: 0 0 28px; }
   box-shadow: var(--shadow);
 }
 .metric, .industry-card, .event, .focus-list a { padding: 14px 16px; }
-.metric { display: flex; flex-direction: column; gap: 2px; }
-.metric strong { font: 600 26px/1.3 "IBM Plex Sans", "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; }
+.metric { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.metric strong { font: 600 26px/1.3 "IBM Plex Sans", "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.watch-detail .metric-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.watch-detail .metric strong { font-size: 18px; }
 .industry-card, .focus-list a { display: flex; flex-direction: column; gap: 4px; color: inherit; }
 .industry-card b, .focus-list a b { color: var(--ink); }
 .focus-list { display: grid; gap: 8px; }

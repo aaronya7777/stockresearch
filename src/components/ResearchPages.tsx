@@ -44,9 +44,9 @@ export function Overview() {
     <>
       <section className="status-bar">
         <div>
-          <p className="kicker">欢迎蔡女士</p>
+
           <h1>市场总览</h1>
-          <p>每日研究简报 · {MARKET_STATUS.tradeDate}</p>
+          <p>研报日期 · {latestBrief.date}</p>
         </div>
         <dl>
           <div>
@@ -58,8 +58,8 @@ export function Overview() {
             <dd>{MARKET_STATUS.quality}</dd>
           </div>
           <div>
-            <dt>更新</dt>
-            <dd>{MARKET_STATUS.updatedAt}</dd>
+            <dt>本期内容更新（北京时间）</dt>
+            <dd>2026-12-02 21:12</dd>
           </div>
         </dl>
         <p className="note">{MARKET_STATUS.note}</p>
@@ -94,6 +94,8 @@ export function Overview() {
         <h2>市场摘要</h2>
         <p>{SUMMARY.text}</p>
         <p>{latestBrief.marketOverview?.usStock}</p>
+        <h3>接下来关注什么</h3>
+        <p>12 月 11 日收市后，上证 50、上证 180、科创 50 等指数将调整样本。复盘成分股成交量时，可以将调整生效日前后的交易单独比较。 <a href="https://www.sse.com.cn/market/sseindex/diclosure/c/c_20261127_10839235.shtml" target="_blank" rel="noopener noreferrer">上交所公告</a></p>
       </section>
       <section>
         <h2>今日要点</h2>
@@ -598,4 +600,3 @@ export function DemoStock({ name }: { name: string }) {
 export function BriefLayout({ report }: { report: Brief }) {
   return <BriefView report={report} />
 }
-

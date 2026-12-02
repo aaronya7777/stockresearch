@@ -58,10 +58,17 @@ export function App() {
   const [search, setSearch] = useState('')
 
   const [entered, setEntered] = useState(() => sessionStorage.getItem('stockresearch-browse') === '1')
-  const enter = () => {
+  const [arriving, setArriving] = useState(false)
+  const enter = () => setArriving(true)
+  useEffect(() => {
+    if (!arriving) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const timer = window.setTimeout(() => {
     sessionStorage.setItem('stockresearch-browse', '1')
     setEntered(true)
-  }
+    }, reduced ? 0 : 850)
+    return () => window.clearTimeout(timer)
+  }, [arriving])
 
   useEffect(() => {
     const onHash = (event: HashChangeEvent) => {
@@ -94,7 +101,9 @@ export function App() {
     return (
       <main className="welcome panel">
         <img src={brandDesktop} alt="StockResearch · 市场研究晨报" />
-        <h1>欢迎</h1>
+        <h1>欢迎蔡女士</h1>
+        {arriving && <svg className="arrival-line" aria-hidden="true" viewBox="0 0 240 84"><path pathLength="1" d="M5 74 L39 56 L58 63 L92 37 L115 47 L147 25 L168 33 L205 13 L235 5" /></svg>}
+        {!arriving && <>
         <p>StockResearch · 个人研究记录。这里不核验账号。</p>
         <form
           onSubmit={(event) => {
@@ -109,6 +118,7 @@ export function App() {
             跳过，直接浏览
           </button>
         </p>
+        </>}
       </main>
     )
   }
@@ -164,10 +174,6 @@ export function App() {
               ))}
             </select>
           </label>
-          <div className="version-box">
-            <small>更新日期</small>
-            <strong>{siteUpdated}</strong>
-          </div>
           <label className="top-field">
             <span>历史简报</span>
             <select
@@ -187,6 +193,10 @@ export function App() {
               ))}
             </select>
           </label>
+          <div className="version-box">
+            <small>更新日期</small>
+            <strong>{siteUpdated}</strong>
+          </div>
           <ToolsDrawer />
         </div>
       </header>

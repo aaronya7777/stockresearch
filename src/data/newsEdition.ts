@@ -80,6 +80,22 @@ export default {
       "summary": "七个主要产油国在会后提示全球能源运输仍有中断风险，未立即公布2027年产量安排。研究供给时需持续观察后续配额公告与实际装船数量。",
       "source": "美联社 AP",
       "url": "https://apnews.com/article/e5c80bd54ebd8c28e051ccdc209a0baa"
+    },
+    {
+      "category": "指数调整",
+      "date": "11月27日公告",
+      "title": "上证50、科创50等指数公布调样安排",
+      "summary": "上交所和中证指数有限公司公布定期调整结果，12月11日收市后生效。跟踪指数基金时，可通过公告附件核对具体调入和调出证券。",
+      "source": "上海证券交易所",
+      "url": "https://www.sse.com.cn/market/sseindex/diclosure/c/c_20261127_10839235.shtml"
+    },
+    {
+      "category": "服务业",
+      "date": "11月30日发布",
+      "title": "非制造业景气持平，邮政与零售表现分化",
+      "summary": "11月非制造业商务活动指数为49.7%，与上月持平。邮政、金融中的货币金融服务等行业高于55%，零售与房地产低于临界点。总量持平掩盖了行业之间的差异。",
+      "source": "国家统计局",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261130_1965955.html"
     }
   ]
 }

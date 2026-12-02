@@ -15,6 +15,7 @@ export function NewsEdition() {
     <div className="event-list">{matches.map(item => <article key={item.url} className="event">
       <p className="meta">{item.category} · {item.date}</p>
       <h3>{item.title}</h3><p>{item.summary}</p>
-      <a href={item.url} target="_blank" rel="noopener noreferrer">{item.source} · 查看原文</a>
+      <p className="meta">来源：{item.source}</p>
+      <a href={item.url} target="_blank" rel="noopener noreferrer">前往{item.source}查看原文</a>
     </article>)}</div></section>
 }

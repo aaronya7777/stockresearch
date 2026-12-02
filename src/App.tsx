@@ -95,9 +95,11 @@ export function App() {
             aria-label="搜索股票"
             list="symbol-list"
             placeholder="搜索名称或代码"
+            enterKeyHint="search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
           />
+          <button type="submit">搜索</button>
           <datalist id="symbol-list">
             {symbols.map((item) => (
               <option key={item.symbol} value={item.symbol}>

@@ -37,10 +37,10 @@ export function ToolsDrawer() {
         aria-controls="tools-drawer-panel"
         onClick={() => setOpen((value) => !value)}
       >
-        工具
+        权威网站导航
       </button>
       {open && (
-        <div className="tools-drawer-panel" id="tools-drawer-panel" role="dialog" aria-label="外部工具">
+        <div className="tools-drawer-panel" id="tools-drawer-panel" role="dialog" aria-label="权威网站导航">
           {GROUPS.map((group) => (
             <section key={group.title}>
               <h3>{group.title}</h3>

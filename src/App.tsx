@@ -1,6 +1,6 @@
 import brandDesktop from './visual/lockup-horizontal-cn.svg'
 import brandMobile from './visual/lockup-horizontal.svg'
-import menuIcon from './visual/menu.svg'
+
 import overviewIcon from './visual/nav-overview.svg'
 import industryIcon from './visual/nav-industry.svg'
 import watchIcon from './visual/nav-watchlist.svg'
@@ -56,7 +56,7 @@ function resolve(route: string): { page: string; extra: string; brief?: Brief } 
 export function App() {
   const [route, setRoute] = useState(readRoute)
   const [search, setSearch] = useState('')
-  const [menuOpen, setMenuOpen] = useState(false)
+
   const [entered, setEntered] = useState(() => sessionStorage.getItem('stockresearch-browse') === '1')
   const enter = () => {
     sessionStorage.setItem('stockresearch-browse', '1')
@@ -64,10 +64,10 @@ export function App() {
   }
 
   useEffect(() => {
-    const onHash = () => {
+    const onHash = (event: HashChangeEvent) => {
       setRoute(readRoute())
-      setMenuOpen(false)
-      window.scrollTo(0, 0)
+      const oldRoute = decodeURIComponent(new URL(event.oldURL).hash.slice(1))
+      if (resolve(oldRoute).page !== '观察名单' || resolve(readRoute()).page !== '观察名单') window.scrollTo(0, 0)
     }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
@@ -145,9 +145,6 @@ export function App() {
           <a className="brand" href={hashHref('市场总览')}>
             <picture><source media="(max-width: 900px)" srcSet={brandMobile} /><img src={brandDesktop} alt="StockResearch · 市场研究晨报" /></picture>
           </a>
-          <button type="button" className="nav-toggle" aria-controls="site-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
-            <img src={menuIcon} alt="" />菜单
-          </button>
           <label className="top-field">
             <span>晨报修订</span>
             <select
@@ -194,9 +191,9 @@ export function App() {
         </div>
       </header>
       <div className="app-shell">
-        <nav id="site-navigation" className={`side-nav${menuOpen ? ' open' : ''}`} aria-label="页面">
+        <nav id="site-navigation" className="side-nav" aria-label="页面">
           {NAV.map(([label, target, icon]) => (
-            <a key={label} className={currentNav === label ? 'active' : ''} href={hashHref(target)}>
+            <a key={label} aria-current={currentNav === label ? "page" : undefined} className={currentNav === label ? 'active' : ''} href={hashHref(target)}>
               <img src={icon} alt="" />{label}
             </a>
           ))}

@@ -1,5 +1,5 @@
 import noDataArt from '../visual/no-data.svg'
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { BriefView } from './BriefView'
 import { PulseChart } from './PulseChart'
 import { briefPath, briefs } from '../data/briefs'
@@ -281,9 +281,30 @@ export function WatchPage({ symbol }: { symbol: string }) {
     if (!text) return true
     return `${seat.name}${seat.symbol}${seat.code}${seat.industry}`.toLowerCase().includes(text)
   })
-  const detailOpen = Boolean(symbol)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const openedFromList = useRef(false)
+  const closeDetail = () => {
+    if (openedFromList.current) {
+      openedFromList.current = false
+      history.back()
+    } else {
+      location.replace(hashHref('观察名单'))
+    }
+  }
+  useLayoutEffect(() => {
+    if (!symbol || !dialog.current) return
+    const modal = dialog.current
+    const root = document.documentElement
+    const previous = root.style.overflow
+    root.style.overflow = 'hidden'
+    modal.showModal()
+    return () => {
+      modal.close()
+      root.style.overflow = previous
+    }
+  }, [symbol])
   return (
-    <section className={`watch-split${detailOpen ? ' detail-open' : ''}`}>
+    <section className="watch-browser">
       <div className="watch-list">
         <div className="tabs" role="tablist" aria-label="观察名单行业">
           <button type="button" className={industryId === 'all' ? 'selected' : ''} onClick={() => setIndustryId('all')}>
@@ -324,6 +345,7 @@ export function WatchPage({ symbol }: { symbol: string }) {
                         key={seat.key}
                         className={selected?.key === seat.key ? 'selected' : ''}
                         onClick={() => {
+                          openedFromList.current = true
                           location.hash = encodeURIComponent(`股票/${seat.symbol}`)
                         }}
                       >
@@ -343,12 +365,18 @@ export function WatchPage({ symbol }: { symbol: string }) {
         </div>
         {rows.length === 0 && <p>没有匹配的公司。</p>}
       </div>
-      <div className="watch-detail">
-        <button type="button" className="back-list" onClick={() => (location.hash = encodeURIComponent('观察名单'))}>
-          返回列表
-        </button>
-        <FormalDetail seat={selected ?? null} missingSymbol={Boolean(symbol) && !selected} />
-      </div>
+      {symbol && (
+        <dialog ref={dialog} className="stock-dialog" aria-label={selected?.name ?? '个股详情'}
+          onCancel={(event) => { event.preventDefault(); closeDetail() }}>
+          <header className="dialog-bar">
+            <strong>个股研究</strong>
+            <button type="button" autoFocus aria-label="关闭个股详情" onClick={closeDetail}>×</button>
+          </header>
+          <div className="dialog-content watch-detail">
+            <FormalDetail seat={selected ?? null} missingSymbol={!selected} />
+          </div>
+        </dialog>
+      )}
     </section>
   )
 }

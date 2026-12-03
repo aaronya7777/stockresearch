@@ -1,3 +1,4 @@
+import { StockCore, marketQuote } from './StockCore'
 import type { Brief } from '../types'
 import noDataArt from '../visual/no-data.svg'
 import { useLayoutEffect, useRef, useState } from 'react'
@@ -229,6 +230,7 @@ export function WatchPage({ symbol }: { symbol: string }) {
   const industries = formalIndustryList()
   const [industryId, setIndustryId] = useState('all')
   const [query, setQuery] = useState('')
+  const [sortPe, setSortPe] = useState(false)
   const selected = findFormalSeat(symbol)
   const activeIndustry = industries.find((item) => item.id === industryId)
   const rows = formalSeats().filter((seat) => {
@@ -275,7 +277,8 @@ export function WatchPage({ symbol }: { symbol: string }) {
         <h1>{activeIndustry?.name ?? '观察名单'}</h1>
         <p className="note">{activeIndustry ? `${activeIndustry.name} 10 只。点一行看详情。` : FORMAL_LIST_NOTE}</p>
         <input aria-label="筛选名单" placeholder="名称或代码" value={query} onChange={(event) => setQuery(event.target.value)} />
-        <div className="table-wrap">
+        <label><input type="checkbox" checked={sortPe} onChange={(event) => setSortPe(event.target.checked)} /> 各行业按市盈率从低到高</label>
+<div className="table-wrap">
           <table className="watch-table">
             <thead>
               <tr>
@@ -289,6 +292,13 @@ export function WatchPage({ symbol }: { symbol: string }) {
                 .filter((item) => industryId === 'all' || item.id === industryId)
                 .flatMap((item) => {
                   const group = rows.filter((seat) => seat.industryId === item.id)
+                  if (sortPe) {
+                    const pe = (symbol: string) => {
+                      const value = marketQuote(symbol)?.pe
+                      return value != null && value > 0 ? value : Infinity
+                    }
+                    group.sort((a, b) => pe(a.symbol) - pe(b.symbol) || a.order - b.order)
+                  }
                   if (group.length === 0) return []
                   return [
                     industryId === 'all' ? (
@@ -308,7 +318,7 @@ export function WatchPage({ symbol }: { symbol: string }) {
                         <td>
                           <a href={hashHref(`股票/${seat.symbol}`)}>{seat.name}</a>
                           <br />
-                          <small>{seat.facts.length > 0 ? `已复核 ${seat.facts.length} 项` : '财务暂无数据'}</small>
+                          <small>PE {marketQuote(seat.symbol)?.pe ?? '暂无数据'} · 评分 {scoreFor(seat.symbol).total ?? '暂无'}/60</small>
                         </td>
                         <td className="num">{seat.symbol}</td>
                         <td>{seat.industry}</td>
@@ -359,39 +369,9 @@ function FormalDetail({ seat, missingSymbol }: { seat: FormalSeat | null; missin
           <small>行业</small>
           <strong>{seat.industry ?? '暂无数据'}</strong>
         </article>
-        <article className="metric">
-          <small>最新价</small>
-          <strong className="num">暂无数据</strong>
-        </article>
+
       </div>
-      {seat.unit && <p>单位：{seat.unit}。口径为 2026 年 1—9 月累计，资产负债表为 2026-09-30。</p>}
-      {seat.facts.length > 0 ? (
-        <div className="table-wrap">
-          <table>
-            <tbody>
-              {seat.facts.map((fact) => (
-                <tr key={fact.label}>
-                  <th>{fact.label}</th>
-                  <td className="num">{fact.value}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ) : (
-        <p>财务暂无数据。</p>
-      )}
-      {seat.notes.map((note) => (
-        <p key={note}>{note}</p>
-      ))}
-      {seat.pdfUrl && (
-        <p>
-          <a href={seat.pdfUrl} target="_blank" rel="noopener noreferrer">
-            2026 年三季报原文{seat.pdfDate ? `（${seat.pdfDate}）` : ''}
-          </a>
-        </p>
-      )}
-      <p>其余未列出的财务字段、估值（PE、PB）和事件均为暂无数据。暂不评分。</p>
+      <StockCore key={seat.symbol} symbol={seat.symbol} />
     </article>
   )
 }

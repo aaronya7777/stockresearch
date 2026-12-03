@@ -1,34 +1,23 @@
+import type { Brief } from '../types'
 import noDataArt from '../visual/no-data.svg'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { BriefView } from './BriefView'
 import { PulseChart } from './PulseChart'
 import { briefPath, briefs } from '../data/briefs'
-import briefR2 from '../data/2026-12-02-r2.json'
+import edition from '../data/newsEdition'
 import { PULSE_NAMES, hashHref } from '../data/pulse'
 import {
-  BREADTH,
-  BRIEF_POINTS,
-  CORE_METRICS,
   EVENTS,
   FORMAL_LIST_NOTE,
-  MARKET_STATUS,
-  SUMMARY,
-  TURNOVER,
   findMention,
   signed,
 } from '../research/catalog'
 import { findFormalSeat, formalIndustryList, formalSeats, type FormalSeat } from '../research/formalList'
 import { eventsForMention, financialsFor, quoteFor, scoreFor, valuationFor } from '../research/store'
-import type { Brief } from '../types'
 
-const latestBrief = briefR2 as Brief
 
-function sourceLabel(url: string): string {
-  if (url.includes('cnfin.com')) return '新华财经'
-  if (url.includes('apnews.com')) return '美联社'
-  if (url.includes('cninfo.com.cn') || url.includes('szse.cn')) return '官方报告'
-  return '来源网页'
-}
+const latestBrief = briefs[0]
+
 
 function Pct({ value }: { value: number | null }) {
   if (value == null) return <span className="muted">暂无数据</span>
@@ -51,48 +40,38 @@ export function Overview() {
         <dl>
           <div>
             <dt>交易日</dt>
-            <dd>{MARKET_STATUS.asOf}</dd>
+            <dd>2026-12-02 收盘</dd>
           </div>
           <div>
             <dt>数据状态</dt>
-            <dd>{MARKET_STATUS.quality}</dd>
+            <dd>已核验市场数据</dd>
           </div>
           <div>
             <dt>本期内容更新（北京时间）</dt>
-            <dd>2026-12-02 21:12</dd>
+            <dd>2026-12-03 08:46</dd>
           </div>
         </dl>
-        <p className="note">{MARKET_STATUS.note}</p>
+        <p className="note">行情按所属交易日展示。个股财务沿用已披露报告期，缺少当日可核验行情的字段显示暂无数据。</p>
       </section>
 
       <section>
         <h2>市场核心指标</h2>
         <div className="metric-grid">
-          {CORE_METRICS.map((item) => (
+          {(latestBrief.indices ?? []).map((item) => (
             <article key={item.name} className="metric">
               <small>{item.name}</small>
               <strong>{item.close ?? '暂无数据'}</strong>
               <Pct value={item.changePct} />
-              <Kind kind={item.kind} />
+              <Kind kind="收盘数据" />
             </article>
           ))}
-          <article className="metric">
-            <small>{TURNOVER.label}</small>
-            <strong>{TURNOVER.value}</strong>
-            <span className="muted">{TURNOVER.note}</span>
-            <Kind kind={TURNOVER.kind} />
-          </article>
-          <article className="metric">
-            <small>{BREADTH.label}</small>
-            <strong>暂无数据</strong>
-            <Kind kind={BREADTH.kind} />
-          </article>
+
         </div>
       </section>
 
       <section className="prose">
         <h2>市场摘要</h2>
-        <p>{SUMMARY.text}</p>
+        <p>{latestBrief.marketOverview?.aShare}</p>
         <p>{latestBrief.marketOverview?.usStock}</p>
         <h3>接下来关注什么</h3>
         <p>12 月 11 日收市后，上证 50、上证 180、科创 50 等指数将调整样本。复盘成分股成交量时，可以将调整生效日前后的交易单独比较。 <a href="https://www.sse.com.cn/market/sseindex/diclosure/c/c_20261127_10839235.shtml" target="_blank" rel="noopener noreferrer">上交所公告</a></p>
@@ -100,19 +79,19 @@ export function Overview() {
       <section>
         <h2>今日要点</h2>
         <div className="event-list">
-          {BRIEF_POINTS.map((point) => (
+          {edition.items.slice(0, 4).map((point) => (
             <article key={point.title} className="event">
               <h3>
                 {point.source ? (
-                  <a href={point.source} target="_blank" rel="noopener noreferrer">
+                  <a href={point.url} target="_blank" rel="noopener noreferrer">
                     {point.title}
                   </a>
                 ) : (
                   <a href={hashHref(briefPath(latestBrief))}>{point.title}</a>
                 )}
               </h3>
-              <p>{point.text}</p>
-              <p className="meta">{point.source ? sourceLabel(point.source) : '这篇没有单独网页，打开晨报'}</p>
+              <p>{point.summary}</p>
+              <p className="meta">{point.source ? point.source : '这篇没有单独网页，打开晨报'}</p>
             </article>
           ))}
         </div>

@@ -10,7 +10,6 @@ import edition from '../data/newsEdition'
 import { PULSE_NAMES, hashHref } from '../data/pulse'
 import {
   EVENTS,
-  FORMAL_LIST_NOTE,
   findMention,
   signed,
 } from '../research/catalog'
@@ -235,6 +234,7 @@ export function WatchPage({ symbol }: { symbol: string }) {
   const selected = findFormalSeat(symbol)
   const activeIndustry = industries.find((item) => item.id === industryId)
   const rows = formalSeats()
+  const visibleIndustries = industries.filter((item) => industryId === 'all' || item.id === industryId)
   const dialog = useRef<HTMLDialogElement>(null)
   const openedFromList = useRef(false)
   const closeDetail = () => {
@@ -271,26 +271,29 @@ export function WatchPage({ symbol }: { symbol: string }) {
           ))}
         </div>
         <h1>{activeIndustry?.name ?? '观察名单'}</h1>
-        <p className="note">{activeIndustry ? `${activeIndustry.name} 10 只。点一行看详情。` : FORMAL_LIST_NOTE}</p>
-        <section className="score-card" aria-label="选股与评级标准">
-          <h2>选股与评级标准</h2>
-          <p><strong>选股标准</strong>　从正式观察池按行业分组，每个行业 10 只。逐股核对财报、估值和收盘行情，评估盈利、同组市值排名、营收成长、PE TTM、ROE 和近三个月最大回撤。</p>
-          <p><strong>评级标准</strong>　六维各满分 10 分，总分 60 分。S 级 54–60 分，A 级 45–53 分，B 级 36–44 分，C 级 35 分及以下。</p>
-          <div className="table-wrap">
-            <table>
-              <thead><tr><th scope="col">评分维度</th><th scope="col">当前依据</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">财务健康</th><td>财报归母净利润为正、零、负，分别给 7、5、3 分。</td></tr>
-                <tr><th scope="row">行业地位</th><td>同组 10 只股票的总市值排名，每两名一档，从高到低给 9、7、5、3、1 分。</td></tr>
-                <tr><th scope="row">成长潜力</th><td>营业总收入同比增速，按 20%、5%、0%、−10% 为分界，从高到低给 9、7、5、3、1 分。</td></tr>
-                <tr><th scope="row">估值合理性</th><td>正 PE TTM 以 10、20、35、60 倍为各档上限，从低到高给 9、7、5、3、1 分。零值或负值给 1 分。</td></tr>
-                <tr><th scope="row">核心竞争优势</th><td>用财报加权净资产收益率（ROE）衡量盈利效率，以 20%、12%、6%、0% 分档。</td></tr>
-                <tr><th scope="row">公司治理与风险</th><td>以近三个月前复权最大回撤衡量市场风险，按 8%、15%、25%、40% 分档。公司治理仍待专项核对。</td></tr>
-              </tbody>
-            </table>
+        <section aria-label="行业最高分" className="watch-leaders">
+          <h2>行业最高分</h2>
+          <div className="watch-leader-grid">
+            {visibleIndustries.map((industry) => {
+              const leader = rows.filter((seat) => seat.industryId === industry.id)
+                .flatMap((seat) => {
+                  const total = scoreFor(seat.symbol).total
+                  return total == null ? [] : [{ seat, total }]
+                })
+                .sort((a, b) => b.total - a.total || a.seat.order - b.seat.order)[0]
+              if (!leader) return null
+              return <a className="score-card watch-leader" key={industry.id}
+                href={hashHref('股票/' + leader.seat.symbol)}
+                onClick={() => { openedFromList.current = true }}>
+                <small>{industry.name}</small>
+                <strong>{leader.seat.name}</strong>
+                <span>{leader.seat.symbol}</span>
+                <b>{leader.total} / 60 分</b>
+              </a>
+            })}
           </div>
         </section>
-        {industries.filter((item) => industryId === 'all' || item.id === industryId).map((item) => {
+        {visibleIndustries.map((item) => {
           const values = formalSeats().filter((seat) => seat.industryId === item.id).flatMap((seat) => {
             const pe = marketQuote(seat.symbol)?.pe
             return pe == null ? [] : [{ seat, pe }]

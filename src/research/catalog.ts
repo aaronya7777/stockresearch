@@ -79,8 +79,6 @@ export const BREADTH = {
   kind: '暂无数据' as const,
 }
 
-export const FORMAL_LIST_NOTE =
-  '正式名单 60 只 A 股，六个行业各 10 只。比亚迪只在新能源。消费第 8 只是安井食品 603345.SH。不含厦门钨业，本轮没有北交所公司。未核验的财务、估值和事件显示暂无数据。'
 
 const CNFIN = 'https://www.cnfin.com/gs-lb/detail/20261201/4502789_1.html'
 const AP = 'https://apnews.com/article/wall-street-stocks-dow-nasdaq-75aba9fb5759b3e8046092cf4f69f3f3'

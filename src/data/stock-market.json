@@ -1,1 +1,17 @@
-{}
+{
+  "601688.SH": {
+    "date": "2026-12-02",
+    "close": 17.17,
+    "changePct": -1.15,
+    "return3mPct": null,
+    "pe": 8.29,
+    "pb": 0.71,
+    "turnoverPct": 0.46,
+    "amountYi": 5.810144,
+    "capYi": 1549.91,
+    "high": 17.36,
+    "low": 17.14,
+    "sourceUrl": "https://data.cfi.cn/quote10780_601688.html",
+    "history": []
+  }
+}

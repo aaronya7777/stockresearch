@@ -1,6 +1,6 @@
 import type { Brief } from '../types'
 
-const modules = import.meta.glob('./*.json', {
+const modules = import.meta.glob('./????-??-??-r*.json', {
   eager: true,
   import: 'default',
 }) as Record<string, Brief>

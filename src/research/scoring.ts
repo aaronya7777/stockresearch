@@ -6,6 +6,14 @@ export const DIMENSION_COUNT = 6
 
 export const SCORE_DIMENSIONS = ['财务健康', '行业地位', '成长潜力', '估值合理性', '核心竞争优势', '公司治理与风险'] as const
 
+export function researchGrade(total: number | null) {
+  if (total == null) return null
+  if (total >= 54) return 'S'
+  if (total >= 45) return 'A'
+  if (total >= 36) return 'B'
+  return 'C'
+}
+
 const INSUFFICIENT =
   '已按 PRD 列出六个维度。具体计分阈值与逐股证据待补齐，缺失项不记为 0 分。'
 

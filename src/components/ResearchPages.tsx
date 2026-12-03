@@ -1,3 +1,4 @@
+import { researchGrade } from '../research/scoring'
 import { StockCore, marketQuote } from './StockCore'
 import type { Brief } from '../types'
 import noDataArt from '../visual/no-data.svg'
@@ -337,7 +338,7 @@ export function WatchPage({ symbol }: { symbol: string }) {
                         <td>
                           <a href={hashHref(`股票/${seat.symbol}`)}>{seat.name}</a>
                           <br />
-                          <small>PE {marketQuote(seat.symbol)?.pe ?? '暂无数据'} · 六维评分 {scoreFor(seat.symbol).total ?? '暂无'}/60</small>
+                          <small>PE {marketQuote(seat.symbol)?.pe ?? '暂无数据'} · 六维评分 {scoreFor(seat.symbol).total ?? '暂无'}/60 {researchGrade(scoreFor(seat.symbol).total) && ' · ' + researchGrade(scoreFor(seat.symbol).total) + '级'}</small>
                         </td>
                         <td className="num">{seat.symbol}</td>
                         <td>{seat.industry}</td>

@@ -1,4 +1,4 @@
-import { SCORE_DIMENSIONS } from '../research/scoring'
+import { SCORE_DIMENSIONS, researchGrade } from '../research/scoring'
 import { useState } from 'react'
 import { scoreFor } from '../research/store'
 import { signed } from '../research/catalog'
@@ -52,14 +52,14 @@ export function StockCore({symbol}: {symbol: string}) {
   ]
   return <>
     <section aria-label="个股评分" className="score-card">
-      <h2>六维评分 {score.total != null && <strong>{score.total} / {score.max} 分</strong>}</h2>
+      <h2>六维评分 {score.total != null && <strong>{score.total} / {score.max} 分 · {researchGrade(score.total)} 级</strong>}</h2>
       <ul className="score-chart">{score.dimensions.map((d) => d.score == null ? null : (
         <li key={d.index}><span>{SCORE_DIMENSIONS[d.index - 1]}</span>
           <meter min={0} max={d.max} value={d.score} aria-label={SCORE_DIMENSIONS[d.index - 1]} />
           <strong>{d.score} / {d.max}</strong></li>
       ))}</ul>
       <details><summary>评分依据与来源</summary>
-        <p>{score.reason}</p>
+        <p>{score.reason}</p><p>当前分档（满分 60）：S ≥54，A 45–53，B 36–44，C ≤35。</p>
         <ul>{score.dimensions.filter((d) => d.reason).map((d) => <li key={d.index}>{SCORE_DIMENSIONS[d.index - 1]} · {d.reason}</li>)}</ul>
         <a href="https://data.eastmoney.com/bbsj/">财报数据来源</a> · <a href="https://data.eastmoney.com/gzfx/">估值数据来源</a>
       </details>

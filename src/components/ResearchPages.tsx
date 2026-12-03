@@ -2,7 +2,7 @@ import { researchGrade } from '../research/scoring'
 import { StockCore, marketQuote } from './StockCore'
 import type { Brief } from '../types'
 import noDataArt from '../visual/no-data.svg'
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { BriefView } from './BriefView'
 import { PulseChart } from './PulseChart'
 import { briefPath, briefs } from '../data/briefs'
@@ -30,6 +30,35 @@ function Kind({ kind }: { kind: string }) {
 }
 
 export function Overview() {
+  const [publishedAt, setPublishedAt] = useState<string | null>(null)
+  useEffect(() => {
+    const controller = new AbortController()
+    async function loadPublication() {
+      const options = { signal: controller.signal }
+      const asset = document.querySelector<HTMLScriptElement>('script[type="module"][src]')?.getAttribute('src')
+      if (!asset) return
+      const api = 'https://api.github.com/repos/aaronya7777/stockresearch'
+      const response = await fetch(api + '/deployments?environment=github-pages&per_page=8', options)
+      if (!response.ok) return
+      const deployments: { id: number; sha: string; created_at: string }[] = await response.json()
+      for (const deployment of deployments) {
+        if (Date.parse(deployment.created_at) < Date.parse(__EDITION_UPDATED_AT__)) break
+        const page = await fetch('https://raw.githubusercontent.com/aaronya7777/stockresearch/' + deployment.sha + '/index.html', options)
+        if (!page.ok || !(await page.text()).includes('src="' + asset + '"')) continue
+        const statusResponse = await fetch(api + '/deployments/' + deployment.id + '/statuses', options)
+        if (!statusResponse.ok) return
+        const statuses: { state: string; created_at: string }[] = await statusResponse.json()
+        const success = statuses.find((status) => status.state === 'success')
+        if (success) {
+          setPublishedAt(success.created_at)
+          return
+        }
+      }
+    }
+    void loadPublication().catch(() => {})
+    return () => controller.abort()
+  }, [])
+
   return (
     <>
       <section className="status-bar">
@@ -49,9 +78,9 @@ export function Overview() {
           </div>
           <div>
             <dt>本期内容更新（北京时间）</dt>
-            <dd><time dateTime={__EDITION_UPDATED_AT__}>{new Intl.DateTimeFormat('sv-SE', {
+            <dd>{publishedAt ? <time dateTime={publishedAt}>{new Intl.DateTimeFormat('sv-SE', {
               timeZone: 'Asia/Shanghai', dateStyle: 'short', timeStyle: 'short',
-            }).format(new Date(__EDITION_UPDATED_AT__))}</time></dd>
+            }).format(new Date(publishedAt))}</time> : '上线时间暂不可用'}</dd>
           </div>
         </dl>
         <p className="note">行情按所属交易日展示。个股财务沿用已披露报告期，缺少当日可核验行情的字段显示暂无数据。</p>

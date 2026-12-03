@@ -56,12 +56,13 @@ export function StockCore({symbol}: {symbol: string}) {
       <p><strong>{score.total ?? '暂不评分'} / {score.max}</strong></p>
       <p>从正式观察池按行业筛选，各行业保留十只。六项各满分 10 分，分数逐项相加。</p>
       <p className="note">{score.reason}</p>
-      <ul>{score.dimensions.map((d) => <li key={d.index}>{SCORE_DIMENSIONS[d.index - 1]} · {d.score ?? '待评分'} / {d.max}<br /><small>{d.reason}</small></li>)}</ul>
+      <ul>{score.dimensions.filter((d) => d.score != null).map((d) => <li key={d.index}>{SCORE_DIMENSIONS[d.index - 1]} · {d.score ?? '待评分'} / {d.max}<br /><small>{d.reason}</small></li>)}</ul>
+      <a href="https://data.eastmoney.com/bbsj/" target="_blank" rel="noreferrer">财报数据来源</a> · <a href="https://data.eastmoney.com/gzfx/" target="_blank" rel="noreferrer">估值数据来源</a>
     </section>
     <section>
       <h2>核心行情</h2>
       <p>交易日 · {q?.date ?? '暂无数据'} {q?.sourceUrl && <a href={q.sourceUrl} target="_blank" rel="noreferrer">查看行情来源</a>}</p>
-      <div className="metric-grid">{metrics.map(([label, value]) =>
+      <div className="metric-grid">{metrics.filter(([, value]) => value !== '暂无数据').map(([label, value]) =>
         <article className="metric" key={label}><small>{label}</small><strong>{value}</strong></article>
       )}</div>
       <div className="tabs"><button type="button" aria-pressed={field === 'returnPct'} onClick={() => setField('returnPct')}>近三个月涨跌幅</button>

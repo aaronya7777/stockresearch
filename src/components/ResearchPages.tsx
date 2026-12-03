@@ -318,7 +318,7 @@ export function WatchPage({ symbol }: { symbol: string }) {
                         <td>
                           <a href={hashHref(`股票/${seat.symbol}`)}>{seat.name}</a>
                           <br />
-                          <small>PE {marketQuote(seat.symbol)?.pe ?? '暂无数据'} · 暂估评分 {scoreFor(seat.symbol).total ?? '暂无'}/60</small>
+                          <small>PE {marketQuote(seat.symbol)?.pe ?? '暂无数据'} · 六维评分 {scoreFor(seat.symbol).total ?? '暂无'}/60</small>
                         </td>
                         <td className="num">{seat.symbol}</td>
                         <td>{seat.industry}</td>

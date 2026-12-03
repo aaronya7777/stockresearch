@@ -50,7 +50,9 @@ export function Overview() {
           </div>
           <div>
             <dt>本期内容更新（北京时间）</dt>
-            <dd>2026-12-03 08:46</dd>
+            <dd><time dateTime={__EDITION_UPDATED_AT__}>{new Intl.DateTimeFormat('sv-SE', {
+              timeZone: 'Asia/Shanghai', dateStyle: 'short', timeStyle: 'short',
+            }).format(new Date(__EDITION_UPDATED_AT__))}</time></dd>
           </div>
         </dl>
         <p className="note">行情按所属交易日展示。个股财务沿用已披露报告期，缺少当日可核验行情的字段显示暂无数据。</p>

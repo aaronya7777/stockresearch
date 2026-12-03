@@ -53,6 +53,7 @@ function pagesRoot(): Plugin {
 
 export default defineConfig({
   base: '/stockresearch/',
+  define: { __EDITION_UPDATED_AT__: JSON.stringify(new Date().toISOString()) },
   plugins: [react(), pagesRoot()],
   build: {
     outDir: 'dist',

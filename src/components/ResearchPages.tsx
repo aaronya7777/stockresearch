@@ -232,16 +232,9 @@ export function IndustryPage({ name }: { name: string }) {
 export function WatchPage({ symbol }: { symbol: string }) {
   const industries = formalIndustryList()
   const [industryId, setIndustryId] = useState('all')
-  const [query, setQuery] = useState('')
-  const [sortPe, setSortPe] = useState(false)
   const selected = findFormalSeat(symbol)
   const activeIndustry = industries.find((item) => item.id === industryId)
-  const rows = formalSeats().filter((seat) => {
-    if (industryId !== 'all' && seat.industryId !== industryId) return false
-    const text = query.trim().toLowerCase()
-    if (!text) return true
-    return `${seat.name}${seat.symbol}${seat.code}${seat.industry}`.toLowerCase().includes(text)
-  })
+  const rows = formalSeats()
   const dialog = useRef<HTMLDialogElement>(null)
   const openedFromList = useRef(false)
   const closeDetail = () => {
@@ -279,8 +272,12 @@ export function WatchPage({ symbol }: { symbol: string }) {
         </div>
         <h1>{activeIndustry?.name ?? '观察名单'}</h1>
         <p className="note">{activeIndustry ? `${activeIndustry.name} 10 只。点一行看详情。` : FORMAL_LIST_NOTE}</p>
-        <input aria-label="筛选名单" placeholder="名称或代码" value={query} onChange={(event) => setQuery(event.target.value)} />
-        <label><input type="checkbox" checked={sortPe} onChange={(event) => setSortPe(event.target.checked)} /> 各行业按市盈率从低到高</label>
+        <section className="score-card" aria-label="选股与评级标准">
+          <h2>选股与评级标准</h2>
+          <p><strong>选股标准</strong>　从正式观察池按行业分组，每个行业 10 只。逐股核对财报、估值和收盘行情，评估盈利、同组市值排名、营收成长、PE TTM、ROE 和近三个月最大回撤。</p>
+          <p><strong>评级标准</strong>　六维各满分 10 分，总分 60 分。S 级 54–60 分，A 级 45–53 分，B 级 36–44 分，C 级 35 分及以下。</p>
+          <p className="note">市值排名比较同组规模。ROE 衡量盈利效率。风险项目前采用股价回撤，公司治理仍待专项核对。</p>
+        </section>
         {industries.filter((item) => industryId === 'all' || item.id === industryId).map((item) => {
           const values = formalSeats().filter((seat) => seat.industryId === item.id).flatMap((seat) => {
             const pe = marketQuote(seat.symbol)?.pe
@@ -314,13 +311,6 @@ export function WatchPage({ symbol }: { symbol: string }) {
                 .filter((item) => industryId === 'all' || item.id === industryId)
                 .flatMap((item) => {
                   const group = rows.filter((seat) => seat.industryId === item.id)
-                  if (sortPe) {
-                    const pe = (symbol: string) => {
-                      const value = marketQuote(symbol)?.pe
-                      return value != null && value > 0 ? value : Infinity
-                    }
-                    group.sort((a, b) => pe(a.symbol) - pe(b.symbol) || a.order - b.order)
-                  }
                   if (group.length === 0) return []
                   return [
                     industryId === 'all' ? (
@@ -351,7 +341,6 @@ export function WatchPage({ symbol }: { symbol: string }) {
             </tbody>
           </table>
         </div>
-        {rows.length === 0 && <p>没有匹配的公司。</p>}
       </div>
       {symbol && (
         <dialog ref={dialog} className="stock-dialog" aria-label={selected?.name ?? '个股详情'}

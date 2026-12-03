@@ -311,3 +311,14 @@ main.welcome { width: min(100%, 440px); margin: 0; padding: clamp(24px,6vw,48px)
 .top-tools .tools-drawer { grid-area: sources; }
 .top-tools select, .top-tools .version-box, .top-tools .tools-drawer-toggle { height: 44px; width: 100%; box-sizing: border-box; }
 @media (max-width:900px) { .top-tools { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-areas: "brand brand" "revision history" "updated sources"; } }
+
+.score-card{padding:16px;border:1px solid var(--sr-line);border-radius:8px;background:linear-gradient(145deg,var(--sr-accent-soft),white 75%)}
+.score-card h2 strong,.score-card summary,.pe-chart svg{color:var(--sr-accent)}
+.score-chart{display:grid;gap:10px;list-style:none;padding:0}
+.score-chart li{display:grid;grid-template-columns:7em minmax(0,1fr) 3.5em;align-items:center;gap:8px;font-size:.875rem}
+.score-chart meter{width:100%;height:14px}
+.score-chart meter::-webkit-meter-optimum-value{background:var(--sr-accent)}
+.score-chart meter::-moz-meter-bar{background:var(--sr-accent)}
+.pe-chart{margin:12px 0}
+.pe-chart svg{width:100%;max-height:150px}
+.pe-chart ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:4px 20px;padding-inline-start:24px;font-size:.875rem}

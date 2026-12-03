@@ -278,6 +278,25 @@ export function WatchPage({ symbol }: { symbol: string }) {
         <p className="note">{activeIndustry ? `${activeIndustry.name} 10 只。点一行看详情。` : FORMAL_LIST_NOTE}</p>
         <input aria-label="筛选名单" placeholder="名称或代码" value={query} onChange={(event) => setQuery(event.target.value)} />
         <label><input type="checkbox" checked={sortPe} onChange={(event) => setSortPe(event.target.checked)} /> 各行业按市盈率从低到高</label>
+        {industries.filter((item) => industryId === 'all' || item.id === industryId).map((item) => {
+          const values = formalSeats().filter((seat) => seat.industryId === item.id).flatMap((seat) => {
+            const pe = marketQuote(seat.symbol)?.pe
+            return pe == null ? [] : [{ seat, pe }]
+          }).sort((a, b) => a.pe - b.pe)
+          if (!values.length) return null
+          const low = values[0].pe
+          const range = values[values.length - 1].pe - low || 1
+          const points = values.map(({pe}, i) => [20 + i * 360 / Math.max(1, values.length - 1), 100 - 80 * (pe - low) / range])
+          return <figure key={item.id} className="score-card pe-chart">
+            <figcaption><strong>{item.name}</strong> · 市盈率 TTM（倍，从低到高）</figcaption>
+            <svg viewBox="0 0 400 120" role="img" aria-label={item.name + '市盈率折线图'}>
+              <polyline points={points.map((point) => point.join(',')).join(' ')} fill="none" stroke="currentColor" strokeWidth="2" />
+              {points.map(([x,y], i) => <g key={values[i].seat.symbol}><circle cx={x} cy={y} r="4" fill="currentColor" /><text x={x} y={y-8} textAnchor="middle" fill="currentColor" fontSize="10">{i + 1}</text></g>)}
+            </svg>
+            <ol>{values.map(({seat, pe}) => <li key={seat.symbol}>{seat.name} <strong>{pe.toFixed(2)}</strong></li>)}</ol>
+          </figure>
+        })}
+
 <div className="table-wrap">
           <table className="watch-table">
             <thead>

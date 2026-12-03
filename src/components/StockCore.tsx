@@ -54,9 +54,9 @@ export function StockCore({symbol}: {symbol: string}) {
     <section aria-label="个股评分">
       <h2>选股策略与评分</h2>
       <p><strong>{score.total ?? '暂不评分'} / {score.max}</strong></p>
-      <p>从正式观察池按行业筛选，各行业保留十只。六项各满分 10 分，六项齐全后加总，缺项不计零分。</p>
+      <p>从正式观察池按行业筛选，各行业保留十只。六项各满分 10 分，分数逐项相加。</p>
       <p className="note">{score.reason}</p>
-      <ul>{score.dimensions.map((d) => <li key={d.index}>{SCORE_DIMENSIONS[d.index - 1]} · {d.score ?? '待评分'} / {d.max}</li>)}</ul>
+      <ul>{score.dimensions.map((d) => <li key={d.index}>{SCORE_DIMENSIONS[d.index - 1]} · {d.score ?? '待评分'} / {d.max}<br /><small>{d.reason}</small></li>)}</ul>
     </section>
     <section>
       <h2>核心行情</h2>

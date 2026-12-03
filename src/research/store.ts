@@ -1,3 +1,4 @@
+import { scoreFormalStock } from './formalScoring'
 import { EVENTS, ashareMentions, usMentions, type Mention } from './catalog'
 import type { ListQuery, ListRow, Reading, ScoreSnapshot, StatementSnapshot, ValuationSnapshot, WatchSeat } from './model'
 import { getResearchSource } from './source'
@@ -154,6 +155,10 @@ export function valuationFor(symbol: string): ValuationSnapshot {
 export function scoreFor(symbol: string | null): ScoreSnapshot {
   const pack = getResearchSource().pack()
   const found = symbol ? pack?.scores?.find((item) => item.symbol.toLowerCase() === symbol.toLowerCase()) : undefined
+  if (!found && symbol) {
+    const formalScore = scoreFormalStock(symbol)
+    if (formalScore) return formalScore
+  }
   return scoreFromDimensions(symbol, found?.dimensions ?? null)
 }
 

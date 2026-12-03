@@ -281,6 +281,9 @@ export function formalSeats(): FormalSeat[] {
 }
 
 export function findFormalSeat(value: string): FormalSeat | undefined {
+  if (['601688.sh', '601688', '华泰证券'].includes(value.trim().toLowerCase())) {
+    return row('finance', FINANCE, 11, '华泰证券', '601688', 'SH')
+  }
   const text = value.trim().toLowerCase()
   if (!text) return undefined
   const code = text.replace(/\.(sh|sz|bj)$/i, '')

@@ -4,8 +4,10 @@ export const SCORE_MAX = 60
 export const DIMENSION_MAX = 10
 export const DIMENSION_COUNT = 6
 
+export const SCORE_DIMENSIONS = ['财务健康', '行业地位', '成长潜力', '估值合理性', '核心竞争优势', '公司治理与风险'] as const
+
 const INSUFFICIENT =
-  '本仓库没有已确认的六维计分口径，也没有接入财务报表。缺失项不记为 0 分，不生成 S/A/B/C。'
+  '已按 PRD 列出六个维度。具体计分阈值与逐股证据待补齐，缺失项不记为 0 分。'
 
 function emptyDimensions(): DimensionScore[] {
   return Array.from({ length: DIMENSION_COUNT }, (_, index) => ({

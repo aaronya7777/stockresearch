@@ -1,3 +1,4 @@
+import { SCORE_DIMENSIONS } from '../research/scoring'
 import { useState } from 'react'
 import { scoreFor } from '../research/store'
 import { signed } from '../research/catalog'
@@ -54,7 +55,8 @@ export function StockCore({symbol}: {symbol: string}) {
       <h2>选股策略与评分</h2>
       <p><strong>{score.total ?? '暂不评分'} / {score.max}</strong></p>
       <p>从正式观察池按行业筛选，各行业保留十只。六项各满分 10 分，六项齐全后加总，缺项不计零分。</p>
-      <ul>{score.dimensions.map((d) => <li key={d.index}>维度 {d.index} · {d.score ?? '暂无数据'} / {d.max}</li>)}</ul>
+      <p className="note">{score.reason}</p>
+      <ul>{score.dimensions.map((d) => <li key={d.index}>{SCORE_DIMENSIONS[d.index - 1]} · {d.score ?? '待评分'} / {d.max}</li>)}</ul>
     </section>
     <section>
       <h2>核心行情</h2>

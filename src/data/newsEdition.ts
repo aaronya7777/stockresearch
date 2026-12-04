@@ -1,101 +1,101 @@
 export default {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "items": [
     {
       "category": "A股",
-      "date": "12月2日收盘",
-      "title": "A股回升，算力芯片表现活跃",
-      "summary": "主要指数回升，科创50涨近2%。汽车板块走弱，指数回升仍有板块分化。",
-      "source": "新华财经",
-      "url": "https://www.cnfin.com/yw-lb/detail/20261202/4503361_1.html"
+      "title": "沪深三大指数回落",
+      "summary": "沪指跌0.10%，深成指跌0.25%，创业板指跌0.80%。化工和量子科技相对活跃。",
+      "url": "https://www.cnfin.com/gs-lb/detail/20261203/4503917_1.html",
+      "date": "12月3日报道",
+      "source": "新华财经"
     },
     {
-      "category": "海外市场",
-      "date": "美东12月2日",
-      "title": "美股多数上涨，英伟达承压",
-      "summary": "美联社报道，多数股票上涨，但英伟达下跌限制了指数表现，油价和美债收益率亦上升。",
-      "source": "美联社",
-      "url": "https://apnews.com/article/c1173ba9d2de1ad739902e9b68c62b5e"
+      "category": "美股",
+      "title": "美股三大指数方向不一",
+      "summary": "美东12月3日，标普500涨约0.1%，纳指涨约0.3%，道指跌约0.2%。",
+      "url": "https://apnews.com/article/0db2db40f8cd6c091c4a099bd5dea407",
+      "date": "美东12月3日",
+      "source": "美联社"
     },
     {
-      "category": "货币政策",
-      "date": "12月2日",
-      "title": "公开市场净回笼11910亿元",
-      "summary": "央行开展7060亿元隔夜逆回购，同时有隔夜和七天期操作到期。",
-      "source": "新华财经",
-      "url": "https://m.cnfin.com/yw-lb/zixun/20261202/4503578_1.html"
+      "category": "科创板",
+      "title": "科创50下跌1.04%",
+      "summary": "科创50收报1383.20点，软件服务部分公司表现活跃。",
+      "url": "https://www.cnfin.com/gs-lb/detail/20261203/4503925_1.html",
+      "date": "12月3日报道",
+      "source": "新华财经"
+    },
+    {
+      "category": "债市",
+      "title": "国债期货多数收涨",
+      "summary": "30年期主力合约涨0.13%，10年期主力持平。",
+      "url": "https://www.cnfin.com/zs-lb/detail/20261203/4503926_1.html",
+      "date": "12月3日报道",
+      "source": "新华财经"
     },
     {
       "category": "外汇",
-      "date": "12月2日",
-      "title": "人民币中间价报6.7079",
-      "summary": "人民币对美元中间价较前一交易日调降10个基点。中间价与即期收盘价采用不同口径。",
-      "source": "新华财经",
-      "url": "https://www.cnfin.com/kx/detail/20261202/4503215_1.html"
+      "title": "人民币中间价报6.7052",
+      "summary": "人民币对美元中间价较上一交易日升值27个基点。",
+      "url": "https://www.cnfin.com/kx/detail/20261203/4503744_1.html",
+      "date": "12月3日报道",
+      "source": "新华财经"
     },
     {
-      "category": "债券",
-      "date": "12月2日",
-      "title": "债市不同期限表现分化",
-      "summary": "超长端相对偏强，中短端午后转弱。银行间现券收益率多数小幅下行。",
-      "source": "新华财经",
-      "url": "https://www.cnfin.com/yw-lb/detail/20261202/4503379_1.html"
+      "category": "流动性",
+      "title": "短端资金利率趋低",
+      "summary": "银行间市场午后隔夜质押资金报价走低，观察后续操作和利率变动。",
+      "url": "https://m.cnfin.com/yw-lb/zixun/20261203/4504172_1.html",
+      "date": "12月3日报道",
+      "source": "新华财经"
     },
     {
-      "category": "宏观政策",
-      "date": "12月2日",
-      "title": "李强会见世界银行、IMF和WTO负责人",
-      "summary": "三场会见在厦门举行，与会各方讨论全球经济以及多边合作。",
-      "source": "外交部",
-      "url": "https://www.fmprc.gov.cn/zyxw/202612/t20261202_12071942.shtml"
+      "category": "政策",
+      "title": "央行研究人工智能对货币政策的影响",
+      "summary": "央行行长潘功胜在与国际货币基金组织的会议上谈及人工智能、经济增长和金融稳定。",
+      "url": "https://m.cnfin.com/yw-lb/zixun/20261203/4504087_1.html",
+      "date": "12月3日报道",
+      "source": "新华财经"
     },
     {
-      "category": "算力",
-      "date": "12月1日公告",
-      "title": "华勤技术拟定增不超过50亿元",
-      "summary": "据新华财经转述，拟将25亿元用于算力基础设施，另有资金投向汽车电子、研发及补充流动资金。",
-      "source": "新华财经",
-      "url": "https://www.cnfin.com/kx/detail/20261201/4503075_1.html"
+      "category": "产业",
+      "title": "北京部署高精尖产业数据集建设",
+      "summary": "有关计划提出到2028年建成200个高质量数据集，这是政策目标。",
+      "url": "https://www.cnfin.com/yw-lb/detail/20261203/4503683_1.html",
+      "date": "12月3日报道",
+      "source": "新华财经"
     },
     {
-      "category": "汽车",
-      "date": "12月2日报道",
-      "title": "比亚迪披露11月新能源汽车销量",
-      "summary": "新华财经转述产销快报，新能源汽车销量约50万辆，其中纯电动约32万辆。",
-      "source": "新华财经",
-      "url": "https://www.cnfin.com/zs-lb/detail/20261202/4503143_1.html"
-    },
-    {
-      "category": "银行",
-      "date": "12月2日报道",
-      "title": "大额存单管理办法将于明年3月施行",
-      "summary": "新华财经梳理显示，新办法拟自2027年3月21日起施行，原暂行办法同时废止。",
-      "source": "新华财经",
-      "url": "https://m.cnfin.com/yw-lb/zixun/20261202/4503189_1.html"
+      "category": "制造",
+      "title": "国资委公布中国特种化工集团组建消息",
+      "summary": "国务院国资委代表国务院履行出资人职责，相关上市公司影响以各自公告为准。",
+      "url": "https://m.cnfin.com/zs-lb/zixun/20261203/4503682_1.html",
+      "date": "12月3日报道",
+      "source": "新华财经"
     },
     {
       "category": "能源",
-      "date": "12月2日跟踪",
-      "title": "波斯湾石油外运仍面临中断风险",
-      "summary": "美联社引述Rystad Energy估算，11月波斯湾产油国原油流量日均约1300万桶。此条延续跟踪上期供应风险。",
-      "source": "美联社",
-      "url": "https://apnews.com/article/a91bc13d2af0266fc0dcfb4344165481"
+      "title": "关注氢能试点的加氢设施与应用",
+      "summary": "征求意见稿提出推动燃料电池汽车、加氢设施及其他用氢场景，项目需跟踪正式文件。",
+      "url": "https://www.cnfin.com/hb-lb/detail/20261203/4503680_1.html",
+      "date": "12月3日报道",
+      "source": "新华财经"
     },
     {
-      "category": "电子",
-      "date": "12月2日报道",
-      "title": "立讯精密披露截至11月底回购进度",
-      "summary": "据新华财经转述，公司累计回购约2862万股，成交金额约15亿元。",
-      "source": "新华财经",
-      "url": "https://www.cnfin.com/yw-lb/detail/20261202/4503145_1.html"
+      "category": "海外资产",
+      "title": "比特币回落至约两年前水平",
+      "summary": "美联社报道加密资产承压，美股盘中亦有波动，宜区分不同资产的驱动因素。",
+      "url": "https://apnews.com/article/17c2269d42045d58402e51f85057f3de",
+      "date": "12月3日报道",
+      "source": "美联社"
     },
     {
-      "category": "机器人",
-      "date": "12月2日午盘",
-      "title": "机器人概念盘中活跃",
-      "summary": "新华财经午评记录了新时达和捷昌驱动盘中的涨停表现。该条为午盘口径。",
-      "source": "新华财经",
-      "url": "https://www.cnfin.com/gs-lb/detail/20261202/4503294_1.html"
+      "category": "海外利率",
+      "title": "欧央行政策预期继续受能源价格影响",
+      "summary": "欧洲央行下任行长候选人谈及中东战事与货币政策，属于观点表述。",
+      "url": "https://www.cnfin.com/yw-lb/detail/20261203/4503716_1.html",
+      "date": "12月3日报道",
+      "source": "新华财经"
     }
   ]
 }

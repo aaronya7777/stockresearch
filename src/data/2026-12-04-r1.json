@@ -1,0 +1,84 @@
+{
+  "id": "2026-12-04-r1",
+  "date": "2026-12-04",
+  "revision": 1,
+  "title": "市场研究晨报｜A股缩量回落，美股指数分化",
+  "marketOverview": {
+    "aShare": "12月3日沪深指数回落，沪深两市成交约1.63万亿元。化工、量子科技和网络安全相对活跃，零售和机器人板块部分个股承压。",
+    "usStock": "美东12月3日，标普500与纳指小涨，道指下跌。美股分化与A股成交收缩分别观察。"
+  },
+  "indices": [
+    {
+      "name": "上证指数",
+      "close": 3664.02,
+      "changePct": -0.1
+    },
+    {
+      "name": "深证成指",
+      "close": 11035.2,
+      "changePct": -0.25
+    },
+    {
+      "name": "创业板指",
+      "close": 2464.51,
+      "changePct": -0.8
+    },
+    {
+      "name": "道琼斯",
+      "close": 51156.87,
+      "changePct": -0.2
+    },
+    {
+      "name": "纳斯达克",
+      "close": 24773.02,
+      "changePct": 0.3
+    },
+    {
+      "name": "标普500",
+      "close": 7405.98,
+      "changePct": 0.1
+    }
+  ],
+  "sections": [
+    {
+      "title": "沪深三大指数回落",
+      "body": "沪指跌0.10%，深成指跌0.25%，创业板指跌0.80%。化工和量子科技相对活跃。",
+      "source": "https://www.cnfin.com/gs-lb/detail/20261203/4503917_1.html"
+    },
+    {
+      "title": "美股三大指数方向不一",
+      "body": "美东12月3日，标普500涨约0.1%，纳指涨约0.3%，道指跌约0.2%。",
+      "source": "https://apnews.com/article/0db2db40f8cd6c091c4a099bd5dea407"
+    },
+    {
+      "title": "科创50下跌1.04%",
+      "body": "科创50收报1383.20点，软件服务部分公司表现活跃。",
+      "source": "https://www.cnfin.com/gs-lb/detail/20261203/4503925_1.html"
+    },
+    {
+      "title": "国债期货多数收涨",
+      "body": "30年期主力合约涨0.13%，10年期主力持平。",
+      "source": "https://www.cnfin.com/zs-lb/detail/20261203/4503926_1.html"
+    },
+    {
+      "title": "人民币中间价报6.7052",
+      "body": "人民币对美元中间价较上一交易日升值27个基点。",
+      "source": "https://www.cnfin.com/kx/detail/20261203/4503744_1.html"
+    },
+    {
+      "title": "短端资金利率趋低",
+      "body": "银行间市场午后隔夜质押资金报价走低，观察后续操作和利率变动。",
+      "source": "https://m.cnfin.com/yw-lb/zixun/20261203/4504172_1.html"
+    },
+    {
+      "title": "央行研究人工智能对货币政策的影响",
+      "body": "央行行长潘功胜在与国际货币基金组织的会议上谈及人工智能、经济增长和金融稳定。",
+      "source": "https://m.cnfin.com/yw-lb/zixun/20261203/4504087_1.html"
+    },
+    {
+      "title": "北京部署高精尖产业数据集建设",
+      "body": "有关计划提出到2028年建成200个高质量数据集，这是政策目标。",
+      "source": "https://www.cnfin.com/yw-lb/detail/20261203/4503683_1.html"
+    }
+  ]
+}

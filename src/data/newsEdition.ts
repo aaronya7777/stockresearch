@@ -1,100 +1,100 @@
 export default {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "items": [
     {
       "category": "A股",
-      "title": "沪深三大指数回落",
-      "summary": "沪指跌0.10%，深成指跌0.25%，创业板指跌0.80%。化工和量子科技相对活跃。",
-      "url": "https://www.cnfin.com/gs-lb/detail/20261203/4503917_1.html",
-      "date": "12月3日报道",
+      "date": "12月4日",
+      "title": "创业板放量下跌，白酒与银行逆市表现",
+      "summary": "沪深成交约2.02万亿元。创业板跌4.48%，算力硬件和电池链承压。",
+      "url": "https://m.cnfin.com/gs-lb/zixun/20261204/4504604_1.html",
       "source": "新华财经"
     },
     {
       "category": "美股",
-      "title": "美股三大指数方向不一",
-      "summary": "美东12月3日，标普500涨约0.1%，纳指涨约0.3%，道指跌约0.2%。",
-      "url": "https://apnews.com/article/0db2db40f8cd6c091c4a099bd5dea407",
-      "date": "美东12月3日",
+      "date": "12月4日",
+      "title": "标普500下跌1.5%",
+      "summary": "美东12月4日，AI相关股票承压，美股主要指数回落。",
+      "url": "https://apnews.com/article/3bc4ddd96bd53fd0f3b81dafae86ad06",
       "source": "美联社"
     },
     {
-      "category": "科创板",
-      "title": "科创50下跌1.04%",
-      "summary": "科创50收报1383.20点，软件服务部分公司表现活跃。",
-      "url": "https://www.cnfin.com/gs-lb/detail/20261203/4503925_1.html",
-      "date": "12月3日报道",
+      "category": "宏观",
+      "date": "12月4日",
+      "title": "美国11月非农就业减少6000",
+      "summary": "劳工统计局公布，失业率为4.0%。非农与失业率来自不同调查。",
+      "url": "https://www.bls.gov/news.release/empsit.nr0.htm",
+      "source": "美国劳工统计局"
+    },
+    {
+      "category": "监管",
+      "date": "12月4日",
+      "title": "证监会就内幕交易行政处罚规则征求意见",
+      "summary": "征求意见稿细化了内幕信息认定、行为构成与裁量。",
+      "url": "https://www.csrc.gov.cn/csrc/c100028/c7675085/content.shtml",
+      "source": "中国证监会"
+    },
+    {
+      "category": "监管",
+      "date": "12月4日",
+      "title": "未公开信息交易行政处罚规则征求意见",
+      "summary": "文件针对内幕信息之外的未公开信息，明确适用范围。",
+      "url": "https://www.csrc.gov.cn/csrc/c100028/c7675034/content.shtml",
+      "source": "中国证监会"
+    },
+    {
+      "category": "资金",
+      "date": "12月4日",
+      "title": "隔夜逆回购净回笼2280亿元",
+      "summary": "隔夜操作2230亿元，4510亿元到期。本项按隔夜操作统计。",
+      "url": "https://www.cnfin.com/hb-lb/detail/20261204/4504769_1.html",
       "source": "新华财经"
     },
     {
       "category": "债市",
-      "title": "国债期货多数收涨",
-      "summary": "30年期主力合约涨0.13%，10年期主力持平。",
-      "url": "https://www.cnfin.com/zs-lb/detail/20261203/4503926_1.html",
-      "date": "12月3日报道",
+      "date": "12月4日",
+      "title": "资金利率延续走低",
+      "summary": "新华财经报道，国债期货多数在平盘附近，超长端有所回调。",
+      "url": "https://m.cnfin.com/zs-lb/zixun/20261204/4504613_1.html",
       "source": "新华财经"
     },
     {
-      "category": "外汇",
-      "title": "人民币中间价报6.7052",
-      "summary": "人民币对美元中间价较上一交易日升值27个基点。",
-      "url": "https://www.cnfin.com/kx/detail/20261203/4503744_1.html",
-      "date": "12月3日报道",
+      "category": "科创",
+      "date": "12月4日",
+      "title": "科创综指放量下跌2.75%",
+      "summary": "科创板日成交约3466亿元，整体走势弱于前一交易日。",
+      "url": "https://www.cnfin.com/gs-lb/detail/20261204/4504599_1.html",
       "source": "新华财经"
     },
     {
-      "category": "流动性",
-      "title": "短端资金利率趋低",
-      "summary": "银行间市场午后隔夜质押资金报价走低，观察后续操作和利率变动。",
-      "url": "https://m.cnfin.com/yw-lb/zixun/20261203/4504172_1.html",
-      "date": "12月3日报道",
+      "category": "外汇与商品",
+      "date": "12月4日",
+      "title": "国际金融市场跟踪",
+      "summary": "新华财经盘前汇总了前一交易日原油、贵金属及日本外汇政策相关信息。",
+      "url": "https://www.cnfin.com/zs-lb/detail/20261204/4504394_1.html",
       "source": "新华财经"
     },
     {
-      "category": "政策",
-      "title": "央行研究人工智能对货币政策的影响",
-      "summary": "央行行长潘功胜在与国际货币基金组织的会议上谈及人工智能、经济增长和金融稳定。",
-      "url": "https://m.cnfin.com/yw-lb/zixun/20261203/4504087_1.html",
-      "date": "12月3日报道",
+      "category": "市场制度",
+      "date": "12月4日",
+      "title": "港交所讨论延长交易时段",
+      "summary": "港交所发布讨论文件，早晚交易时段仍处于征询阶段。",
+      "url": "https://www.cnfin.com/xhcjzb-lb/detail/20261204/4504371_1.html",
       "source": "新华财经"
     },
     {
-      "category": "产业",
-      "title": "北京部署高精尖产业数据集建设",
-      "summary": "有关计划提出到2028年建成200个高质量数据集，这是政策目标。",
-      "url": "https://www.cnfin.com/yw-lb/detail/20261203/4503683_1.html",
-      "date": "12月3日报道",
-      "source": "新华财经"
-    },
-    {
-      "category": "制造",
-      "title": "国资委公布中国特种化工集团组建消息",
-      "summary": "国务院国资委代表国务院履行出资人职责，相关上市公司影响以各自公告为准。",
-      "url": "https://m.cnfin.com/zs-lb/zixun/20261203/4503682_1.html",
-      "date": "12月3日报道",
-      "source": "新华财经"
-    },
-    {
-      "category": "能源",
-      "title": "关注氢能试点的加氢设施与应用",
-      "summary": "征求意见稿提出推动燃料电池汽车、加氢设施及其他用氢场景，项目需跟踪正式文件。",
-      "url": "https://www.cnfin.com/hb-lb/detail/20261203/4503680_1.html",
-      "date": "12月3日报道",
-      "source": "新华财经"
-    },
-    {
-      "category": "海外资产",
-      "title": "比特币回落至约两年前水平",
-      "summary": "美联社报道加密资产承压，美股盘中亦有波动，宜区分不同资产的驱动因素。",
-      "url": "https://apnews.com/article/17c2269d42045d58402e51f85057f3de",
-      "date": "12月3日报道",
+      "category": "科技",
+      "date": "12月4日",
+      "title": "AI股回调和成交结构分化",
+      "summary": "美联社报道，标普500指数下跌，但上涨成分股多于下跌成分股。",
+      "url": "https://apnews.com/article/241e864d287230b0b68d809d508db46d",
       "source": "美联社"
     },
     {
-      "category": "海外利率",
-      "title": "欧央行政策预期继续受能源价格影响",
-      "summary": "欧洲央行下任行长候选人谈及中东战事与货币政策，属于观点表述。",
-      "url": "https://www.cnfin.com/yw-lb/detail/20261203/4503716_1.html",
-      "date": "12月3日报道",
+      "category": "产业",
+      "date": "12月4日",
+      "title": "电子竞技产业收入同比增长",
+      "summary": "新华财经报道，行业报告列示2026年实际销售收入300.61亿元，同比增长2.49%。",
+      "url": "https://m.cnfin.com/yw-lb/zixun/20261204/4504605_1.html",
       "source": "新华财经"
     }
   ]

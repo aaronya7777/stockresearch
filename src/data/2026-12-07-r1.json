@@ -1,0 +1,99 @@
+{
+  "id": "2026-12-07-r1",
+  "date": "2026-12-07",
+  "revision": 1,
+  "title": "市场研究晨报｜周一开盘前：关注行业政策、算力与装备进展",
+  "marketOverview": {
+    "aShare": "12月7日晨报截至A股开盘前。最新完整交易日为12月4日，成长指数放量调整。开盘后关注成交和行业涨跌是否继续分化；本周跟踪汽车创新准入、城市治理数字化和风光基地投产。",
+    "usStock": "美股指数为美东12月4日收盘。观察美国就业、后续利率变化及科技板块回调是否扩散。"
+  },
+  "indices": [
+    {
+      "name": "上证指数",
+      "close": 3618.69,
+      "changePct": -1.24
+    },
+    {
+      "name": "深证成指",
+      "close": 10701.06,
+      "changePct": -3.03
+    },
+    {
+      "name": "创业板指",
+      "close": 2354.09,
+      "changePct": -4.48
+    },
+    {
+      "name": "标普500",
+      "close": 7297.07,
+      "changePct": -1.5
+    },
+    {
+      "name": "道琼斯",
+      "close": 50760.79,
+      "changePct": -0.8
+    }
+  ],
+  "sections": [
+    {
+      "title": "脑机接口数据中心启动筹建",
+      "body": "浦江创新论坛脑机接口大会披露筹建消息，后续关注标准与应用进展。",
+      "source": "https://www.cnfin.com/hb-lb/detail/20261206/4505102_1.html"
+    },
+    {
+      "title": "首批沙戈荒大型风光基地基本建成投产",
+      "body": "人民日报引述国家能源局消息，首批9453万千瓦项目截至9月底已基本投产。",
+      "source": "https://paper.people.com.cn/rmrb/pc/attachement/202612/06/43003e37-241f-4bd8-b337-ac06c2b37384.pdf#page=1"
+    },
+    {
+      "title": "跟踪人工智能在城市治理中的应用",
+      "body": "周报梳理有关意见，到2030年拟建设一批城市治理创新工程。后续以地方预算、招标和验收为准。",
+      "source": "https://www.cnfin.com/yw-lb/detail/20261206/4505203_1.html"
+    },
+    {
+      "title": "汽车创新技术准入办法发布",
+      "body": "经济日报报道，试行办法明确有关新技术、新工艺、新材料的准入条件和程序，自2027年1月起施行。",
+      "source": "https://emwap.eastmoney.com/a/202612063948474160.html"
+    },
+    {
+      "title": "关注美股交易时段变化",
+      "body": "每日经济新闻报道，部分美国交易所计划启动延长交易时段，具体适用范围应以交易所安排为准。",
+      "source": "https://www.nbd.com.cn/articles/2026-12-06/4671015.html"
+    },
+    {
+      "title": "豪威集团拟收购镭芯光电股权",
+      "body": "报道显示，公司拟收购标的99%股权。交易仍以正式披露及进展为准。",
+      "source": "https://finance.sina.com.cn/roll/2026-12-06/doc-inkcewfs3980203.shtml"
+    },
+    {
+      "title": "中国企业500强榜单更新",
+      "body": "新华财经周报列示入围企业营收合计110.48万亿元，资产总额505.63万亿元。",
+      "source": "https://www.cnfin.com/hs-lb/detail/20261206/4505201_1.html"
+    },
+    {
+      "title": "央行关注人工智能对金融稳定的影响",
+      "body": "周报引述央行会议消息，研究范围包括增长、货币政策和金融稳定。",
+      "source": "https://www.cnfin.com/hb-lb/detail/20261206/4505200_1.html"
+    },
+    {
+      "title": "信息通信行业发布反诈自律公约",
+      "body": "据当日新闻联播要闻汇总，信息通信行业公布首个相关自律公约。",
+      "source": "https://m.10jqka.com.cn/20261206/c682582161.shtml"
+    },
+    {
+      "title": "A股上一个交易日放量回落",
+      "body": "沪指跌1.24%，创业板跌4.48%。本条为周一开盘前的历史基线。",
+      "source": "https://m.cnfin.com/gs-lb/zixun/20261204/4504604_1.html"
+    },
+    {
+      "title": "隔夜市场基线：标普500回调",
+      "body": "标普500跌约1.5%，科技股拖累指数。",
+      "source": "https://apnews.com/article/3bc4ddd96bd53fd0f3b81dafae86ad06"
+    },
+    {
+      "title": "美国11月非农就业基本持平",
+      "body": "美国劳工统计局披露非农减少6000，失业率4.0%。作为下周利率观察背景。",
+      "source": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    }
+  ]
+}

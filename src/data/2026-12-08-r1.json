@@ -1,0 +1,104 @@
+{
+  "id": "2026-12-08-r1",
+  "date": "2026-12-08",
+  "revision": 1,
+  "title": "市场研究晨报｜A股缩量调整，关注社保基金办法与航空订单",
+  "marketOverview": {
+    "aShare": "12月7日A股缩量回调。沪指收报3600.62点，创业板跌2.25%，消费股相对活跃。关注社保基金境内投资办法、银行分派和航空订单的后续进展。因本期延后采编，指数与观察股仍统一采用12月7日收盘。",
+    "usStock": "美东12月7日，标普500、道指和纳指分别下跌约1.0%、0.7%和1.5%，科技权重股承压。"
+  },
+  "indices": [
+    {
+      "name": "上证指数",
+      "close": 3600.62,
+      "changePct": -0.5
+    },
+    {
+      "name": "深证成指",
+      "close": 10599.24,
+      "changePct": -0.95
+    },
+    {
+      "name": "创业板指",
+      "close": 2301.07,
+      "changePct": -2.25
+    },
+    {
+      "name": "标普500",
+      "close": 7222.54,
+      "changePct": -1
+    },
+    {
+      "name": "道琼斯",
+      "close": 50420.61,
+      "changePct": -0.7
+    },
+    {
+      "name": "纳斯达克",
+      "close": 23826.04,
+      "changePct": -1.5
+    }
+  ],
+  "sections": [
+    {
+      "title": "2027年经济工作部署",
+      "body": "会议研究明年经济工作，提出加强宏观政策与改革举措协同，扩大内需并促进投资企稳。",
+      "source": "https://www.cnfin.com/yw-lb/detail/20261208/4505836_1.html"
+    },
+    {
+      "title": "全国社保基金境内投资办法公布",
+      "body": "办法明确投资范围和管理要求，2027年1月1日起施行。",
+      "source": "https://tfs.mof.gov.cn/caizhengbuling/202612/t20261207_4006050.htm"
+    },
+    {
+      "title": "沪指收报3600.62点",
+      "body": "沪指跌0.50%，深成指跌0.95%，创业板指跌2.25%，消费股相对活跃。",
+      "source": "https://www.cnfin.com/gs-lb/detail/20261207/4505549_1.html"
+    },
+    {
+      "title": "美股主要指数回落",
+      "body": "标普500跌1.0%，道指跌0.7%，纳指跌1.5%。",
+      "source": "https://apnews.com/article/d6b55f296c12d0c2611bacf28426635b"
+    },
+    {
+      "title": "特斯拉股价明显下跌",
+      "body": "美联社报道，特斯拉与SpaceX结束合并谈判，特斯拉股价下跌约一成。",
+      "source": "https://apnews.com/article/795ecad8f6e3515f40aa5e31b46a5fb4"
+    },
+    {
+      "title": "人民币对美元中间价报6.7073",
+      "body": "12月7日人民币中间价较上个交易日调降23个基点。",
+      "source": "https://www.cnfin.com/kx/detail/20261207/4505352_1.html"
+    },
+    {
+      "title": "国债期货收盘普涨",
+      "body": "银行间中长端现券收益率多数下行超过1个基点。",
+      "source": "https://m.cnfin.com/zs-lb/zixun/20261207/4505591_1.html"
+    },
+    {
+      "title": "央行开展隔夜逆回购",
+      "body": "12月7日开展3405亿元隔夜逆回购，操作利率1.25%。到期量需按工具分别观察。",
+      "source": "https://www.cnfin.com/hg-lb/detail/20261207/4505708_1.html"
+    },
+    {
+      "title": "贵金属期货走强",
+      "body": "截至12月7日午后收盘，沪金上涨0.85%，沪银上涨0.23%。",
+      "source": "https://www.cnfin.com/dz-lb/detail/20261207/4505633_1.html"
+    },
+    {
+      "title": "广西公布平陆运河经济带建设方案",
+      "body": "方案提出到2030年基本建成现代化交通物流体系，后续跟踪建设进度。",
+      "source": "https://www.cnfin.com/zs-lb/detail/20261207/4505279_1.html"
+    },
+    {
+      "title": "中国银行公布半年度权益分派",
+      "body": "据实施公告，每股派发现金红利0.1190元，为税前口径。",
+      "source": "https://m.cnfin.com/hg-lb/zixun/20261207/4505275_1.html"
+    },
+    {
+      "title": "中国商飞在航展签署飞机订单",
+      "body": "报道列出250架飞机订单，其中C919为210架。订单与实际交付应分别跟踪。",
+      "source": "https://www.cnfin.com/gs-lb/detail/20261208/4506007_1.html"
+    }
+  ]
+}

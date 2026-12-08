@@ -70,7 +70,7 @@ export function Overview() {
         <dl>
           <div>
             <dt>交易日</dt>
-            <dd>2026-12-04 收盘</dd>
+            <dd>2026-12-07 收盘</dd>
           </div>
           <div>
             <dt>数据状态</dt>

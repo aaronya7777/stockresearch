@@ -1,101 +1,101 @@
 export default {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "items": [
     {
-      "category": "产业",
-      "date": "12月5日",
-      "title": "脑机接口数据中心启动筹建",
-      "summary": "浦江创新论坛脑机接口大会披露筹建消息，后续关注标准与应用进展。",
+      "category": "国内政策",
+      "title": "2027年经济工作部署",
+      "summary": "会议研究明年经济工作，提出加强宏观政策与改革举措协同，扩大内需并促进投资企稳。",
       "source": "新华财经",
-      "url": "https://www.cnfin.com/hb-lb/detail/20261206/4505102_1.html"
+      "url": "https://www.cnfin.com/yw-lb/detail/20261208/4505836_1.html",
+      "date": "12月8日报道"
     },
     {
-      "category": "能源",
-      "date": "12月6日报道",
-      "title": "首批沙戈荒大型风光基地基本建成投产",
-      "summary": "人民日报引述国家能源局消息，首批9453万千瓦项目截至9月底已基本投产。",
-      "source": "人民日报",
-      "url": "https://paper.people.com.cn/rmrb/pc/attachement/202612/06/43003e37-241f-4bd8-b337-ac06c2b37384.pdf#page=1"
+      "category": "资本市场",
+      "title": "全国社保基金境内投资办法公布",
+      "summary": "办法明确投资范围和管理要求，2027年1月1日起施行。",
+      "source": "财政部",
+      "url": "https://tfs.mof.gov.cn/caizhengbuling/202612/t20261207_4006050.htm",
+      "date": "12月7日"
     },
     {
-      "category": "政策",
-      "date": "12月6日周报",
-      "title": "跟踪人工智能在城市治理中的应用",
-      "summary": "周报梳理有关意见，到2030年拟建设一批城市治理创新工程。后续以地方预算、招标和验收为准。",
+      "category": "A股",
+      "title": "沪指收报3600.62点",
+      "summary": "沪指跌0.50%，深成指跌0.95%，创业板指跌2.25%，消费股相对活跃。",
       "source": "新华财经",
-      "url": "https://www.cnfin.com/yw-lb/detail/20261206/4505203_1.html"
-    },
-    {
-      "category": "交通",
-      "date": "12月6日报道",
-      "title": "汽车创新技术准入办法发布",
-      "summary": "经济日报报道，试行办法明确有关新技术、新工艺、新材料的准入条件和程序，自2027年1月起施行。",
-      "source": "经济日报",
-      "url": "https://emwap.eastmoney.com/a/202612063948474160.html"
-    },
-    {
-      "category": "市场",
-      "date": "12月6日预告",
-      "title": "关注美股交易时段变化",
-      "summary": "每日经济新闻报道，部分美国交易所计划启动延长交易时段，具体适用范围应以交易所安排为准。",
-      "source": "每日经济新闻",
-      "url": "https://www.nbd.com.cn/articles/2026-12-06/4671015.html"
-    },
-    {
-      "category": "公司",
-      "date": "12月6日报道",
-      "title": "豪威集团拟收购镭芯光电股权",
-      "summary": "报道显示，公司拟收购标的99%股权。交易仍以正式披露及进展为准。",
-      "source": "新浪财经",
-      "url": "https://finance.sina.com.cn/roll/2026-12-06/doc-inkcewfs3980203.shtml"
-    },
-    {
-      "category": "制造",
-      "date": "12月6日周报",
-      "title": "中国企业500强榜单更新",
-      "summary": "新华财经周报列示入围企业营收合计110.48万亿元，资产总额505.63万亿元。",
-      "source": "新华财经",
-      "url": "https://www.cnfin.com/hs-lb/detail/20261206/4505201_1.html"
-    },
-    {
-      "category": "金融",
-      "date": "12月6日周报",
-      "title": "央行关注人工智能对金融稳定的影响",
-      "summary": "周报引述央行会议消息，研究范围包括增长、货币政策和金融稳定。",
-      "source": "新华财经",
-      "url": "https://www.cnfin.com/hb-lb/detail/20261206/4505200_1.html"
-    },
-    {
-      "category": "通信",
-      "date": "12月6日报道",
-      "title": "信息通信行业发布反诈自律公约",
-      "summary": "据当日新闻联播要闻汇总，信息通信行业公布首个相关自律公约。",
-      "source": "同花顺",
-      "url": "https://m.10jqka.com.cn/20261206/c682582161.shtml"
-    },
-    {
-      "category": "市场复盘",
-      "date": "12月4日收盘",
-      "title": "A股上一个交易日放量回落",
-      "summary": "沪指跌1.24%，创业板跌4.48%。本条为周一开盘前的历史基线。",
-      "source": "新华财经",
-      "url": "https://m.cnfin.com/gs-lb/zixun/20261204/4504604_1.html"
+      "url": "https://www.cnfin.com/gs-lb/detail/20261207/4505549_1.html",
+      "date": "12月7日"
     },
     {
       "category": "海外市场",
-      "date": "美东12月4日收盘",
-      "title": "隔夜市场基线：标普500回调",
-      "summary": "标普500跌约1.5%，科技股拖累指数。",
+      "title": "美股主要指数回落",
+      "summary": "标普500跌1.0%，道指跌0.7%，纳指跌1.5%。",
       "source": "美联社",
-      "url": "https://apnews.com/article/3bc4ddd96bd53fd0f3b81dafae86ad06"
+      "url": "https://apnews.com/article/d6b55f296c12d0c2611bacf28426635b",
+      "date": "美东12月7日"
     },
     {
-      "category": "海外宏观",
-      "date": "美东12月4日发布",
-      "title": "美国11月非农就业基本持平",
-      "summary": "美国劳工统计局披露非农减少6000，失业率4.0%。作为下周利率观察背景。",
-      "source": "美国劳工统计局",
-      "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+      "category": "汽车",
+      "title": "特斯拉股价明显下跌",
+      "summary": "美联社报道，特斯拉与SpaceX结束合并谈判，特斯拉股价下跌约一成。",
+      "source": "美联社",
+      "url": "https://apnews.com/article/795ecad8f6e3515f40aa5e31b46a5fb4",
+      "date": "美东12月7日"
+    },
+    {
+      "category": "外汇",
+      "title": "人民币对美元中间价报6.7073",
+      "summary": "12月7日人民币中间价较上个交易日调降23个基点。",
+      "source": "新华财经",
+      "url": "https://www.cnfin.com/kx/detail/20261207/4505352_1.html",
+      "date": "12月7日"
+    },
+    {
+      "category": "债券",
+      "title": "国债期货收盘普涨",
+      "summary": "银行间中长端现券收益率多数下行超过1个基点。",
+      "source": "新华财经",
+      "url": "https://m.cnfin.com/zs-lb/zixun/20261207/4505591_1.html",
+      "date": "12月7日"
+    },
+    {
+      "category": "流动性",
+      "title": "央行开展隔夜逆回购",
+      "summary": "12月7日开展3405亿元隔夜逆回购，操作利率1.25%。到期量需按工具分别观察。",
+      "source": "新华财经",
+      "url": "https://www.cnfin.com/hg-lb/detail/20261207/4505708_1.html",
+      "date": "12月7日"
+    },
+    {
+      "category": "商品",
+      "title": "贵金属期货走强",
+      "summary": "截至12月7日午后收盘，沪金上涨0.85%，沪银上涨0.23%。",
+      "source": "新华财经",
+      "url": "https://www.cnfin.com/dz-lb/detail/20261207/4505633_1.html",
+      "date": "12月7日"
+    },
+    {
+      "category": "交通物流",
+      "title": "广西公布平陆运河经济带建设方案",
+      "summary": "方案提出到2030年基本建成现代化交通物流体系，后续跟踪建设进度。",
+      "source": "新华财经",
+      "url": "https://www.cnfin.com/zs-lb/detail/20261207/4505279_1.html",
+      "date": "12月7日"
+    },
+    {
+      "category": "银行",
+      "title": "中国银行公布半年度权益分派",
+      "summary": "据实施公告，每股派发现金红利0.1190元，为税前口径。",
+      "source": "新华财经",
+      "url": "https://m.cnfin.com/hg-lb/zixun/20261207/4505275_1.html",
+      "date": "12月7日"
+    },
+    {
+      "category": "航空制造",
+      "title": "中国商飞在航展签署飞机订单",
+      "summary": "报道列出250架飞机订单，其中C919为210架。订单与实际交付应分别跟踪。",
+      "source": "新华财经",
+      "url": "https://www.cnfin.com/gs-lb/detail/20261208/4506007_1.html",
+      "date": "12月8日报道"
     }
   ]
 }

@@ -70,7 +70,7 @@ export function Overview() {
         <dl>
           <div>
             <dt>交易日</dt>
-            <dd>2026-12-07 收盘</dd>
+            <dd>2026-12-08 收盘</dd>
           </div>
           <div>
             <dt>数据状态</dt>
@@ -83,7 +83,7 @@ export function Overview() {
             }).format(new Date(publishedAt))}</time> : '上线时间暂不可用'}</dd>
           </div>
         </dl>
-        <p className="note">行情按所属交易日展示。个股财务沿用已披露报告期，缺少当日可核验行情的字段显示暂无数据。</p>
+        <p className="note">行情按所属交易日展示。个股成交额按15:00累计快照，换手率按成交股数除以流通A股计算。个股财务沿用已披露报告期，缺少当日可核验行情的字段显示暂无数据。</p>
       </section>
 
       <section>

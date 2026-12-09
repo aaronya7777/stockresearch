@@ -1,0 +1,94 @@
+{
+  "id": "2026-12-09-r1",
+  "date": "2026-12-09",
+  "revision": 1,
+  "title": "市场研究晨报｜A股与美股反弹，11月价格数据公布",
+  "marketOverview": {
+    "aShare": "12月8日沪深主要指数反弹，科创板表现较强。本期延后采编并纳入12月9日上午公布的CPI和PPI，市场及观察股统一采用12月8日收盘。",
+    "usStock": "美东12月8日，标普500、道指和纳指集体回升，部分大型科技股带动指数。"
+  },
+  "indices": [
+    {
+      "name": "上证指数",
+      "close": 3639.59,
+      "changePct": 1.08
+    },
+    {
+      "name": "深证成指",
+      "close": 10768.18,
+      "changePct": 1.59
+    },
+    {
+      "name": "创业板指",
+      "close": 2335.84,
+      "changePct": 1.51
+    },
+    {
+      "name": "标普500",
+      "close": 7257.08,
+      "changePct": 0.5
+    },
+    {
+      "name": "道琼斯",
+      "close": 50738.8,
+      "changePct": 0.6
+    },
+    {
+      "name": "纳斯达克",
+      "close": 24026.1,
+      "changePct": 0.8
+    }
+  ],
+  "sections": [
+    {
+      "title": "11月CPI同比上涨0.6%",
+      "body": "居民消费价格环比下降0.2%，核心CPI同比上涨0.8%。",
+      "source": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966050.html"
+    },
+    {
+      "title": "11月PPI同比上涨5.3%",
+      "body": "工业生产者出厂价格环比下降0.3%，同比与环比采用不同基期。",
+      "source": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966049.html"
+    },
+    {
+      "title": "前11个月货物贸易进出口49.8万亿元",
+      "body": "据海关总署数据，累计同比增长20.8%。",
+      "source": "https://www.cnfin.com/yw-lb/detail/20261209/4506418_1.html"
+    },
+    {
+      "title": "A股三大主要指数均涨逾1%",
+      "body": "沪指涨1.08%，深成指涨1.59%，创业板指涨1.51%。",
+      "source": "https://m.cnfin.com/gs-lb/zixun/20261208/4506112_1.html"
+    },
+    {
+      "title": "美股三大股指回升",
+      "body": "标普500涨约0.5%，道指涨0.6%，纳指涨0.8%。",
+      "source": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-6070d27fec8b7d8d78c399395771e57e"
+    },
+    {
+      "title": "科创综指收涨3.7%",
+      "body": "科创板当日成交约2576亿元，超九成个股上涨。",
+      "source": "https://www.cnfin.com/gs-lb/detail/20261208/4506108_1.html"
+    },
+    {
+      "title": "国债期货主力合约全线收涨",
+      "body": "30年期主力涨0.13%，银行间现券收益率约下行0.5个基点。",
+      "source": "https://m.cnfin.com/zs-lb/zixun/20261208/4506136_1.html"
+    },
+    {
+      "title": "银行间七天回购利率回落",
+      "body": "DR007加权利率约1.2745%，较前一交易日下行约0.6个基点。",
+      "source": "https://m.cnfin.com/yw-lb/zixun/20261208/4506301_1.html"
+    },
+    {
+      "title": "日本第三季度GDP年率修正值为负",
+      "body": "新华财经汇总，日本第三季度实际GDP按年率萎缩0.8%。",
+      "source": "https://www.cnfin.com/yw-lb/detail/20261209/4506411_1.html"
+    },
+    {
+      "title": "亚洲市场表现分化",
+      "body": "美联社报道，亚洲股市多数走低，和前一交易日美国科技股反弹形成对比。",
+      "source": "https://apnews.com/article/4edcac40c482ff96b1e1e8588b523aed"
+    }
+  ]
+}

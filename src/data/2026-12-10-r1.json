@@ -1,0 +1,104 @@
+{
+  "id": "2026-12-10-r1",
+  "date": "2026-12-10",
+  "revision": 1,
+  "title": "市场研究晨报｜A股缩量调整，美联储加息25个基点",
+  "marketOverview": {
+    "aShare": "12月9日沪深主要股指收跌，两市成交较前日减少。科技方向内部有分化，量子科技和部分芯片股走强，旅游酒店活跃，零售和农业方向偏弱。观察名单使用12月9日收盘，评分财务证据使用已披露的2026年三季报。",
+    "usStock": "美东12月9日，美联储加息25个基点。三大股指收盘涨跌不一，标普500接近平收。关注海外利率变化以及A股反弹能否得到成交和市场广度的验证。"
+  },
+  "indices": [
+    {
+      "name": "上证指数",
+      "close": 3635.07,
+      "changePct": -0.12
+    },
+    {
+      "name": "深证成指",
+      "close": 10667.45,
+      "changePct": -0.94
+    },
+    {
+      "name": "创业板指",
+      "close": 2304.29,
+      "changePct": -1.35
+    },
+    {
+      "name": "标普500",
+      "close": 7258.07,
+      "changePct": 0.01
+    },
+    {
+      "name": "道琼斯",
+      "close": 50735.17,
+      "changePct": -0.01
+    },
+    {
+      "name": "纳斯达克",
+      "close": 24063.38,
+      "changePct": 0.16
+    }
+  ],
+  "sections": [
+    {
+      "title": "A股主要股指收跌",
+      "body": "12月9日沪指跌0.12%，深证成指跌0.94%，创业板指跌1.35%。量子科技和旅游酒店逆势活跃，零售和农业方向偏弱。",
+      "source": "https://m.cnfin.com/yw-lb/zixun/20261209/4506692_1.html"
+    },
+    {
+      "title": "美股主要股指涨跌不一",
+      "body": "美东12月9日，标普500接近平收，道指小幅下降，纳指上涨约0.2%。",
+      "source": "https://apnews.com/article/462bbf048c25bf89daa57e629a7ef3ca"
+    },
+    {
+      "title": "美联储上调政策利率25个基点",
+      "body": "美联储将联邦基金利率目标区间上调至4.00%至4.25%，并表示通胀仍然偏高。",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm?v=2"
+    },
+    {
+      "title": "11月CPI同比上涨0.6%",
+      "body": "居民消费价格环比下降0.2%，核心CPI同比上涨0.8%。",
+      "source": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966050.html"
+    },
+    {
+      "title": "11月PPI同比上涨5.3%",
+      "body": "工业生产者出厂价格环比下降0.3%。同比和环比方向相反，比较时需区分基期。",
+      "source": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966049.html"
+    },
+    {
+      "title": "国债期货收涨",
+      "body": "国债期货各主力合约上涨，银行间现券收益率多数下行超过0.5个基点。",
+      "source": "https://www.cnfin.com/yw-lb/detail/20261209/4506739_1.html"
+    },
+    {
+      "title": "人民币兑美元中间价报6.7081",
+      "body": "中间价较上一交易日调降19个基点。该值为当日中间价口径。",
+      "source": "https://www.cnfin.com/kx/detail/20261209/4506512_1.html"
+    },
+    {
+      "title": "全国碳市场综合价收于90.94元每吨",
+      "body": "12月9日综合价格较前一交易日下跌0.14%，日内价格介于90.10至91.59元每吨。",
+      "source": "https://www.cnfin.com/dz-lb/detail/20261209/4506761_1.html"
+    },
+    {
+      "title": "东山精密拟布局光电集群",
+      "body": "公司与苏州市吴中区人民政府签署框架协议，项目总投资目标约51亿元，后续跟踪正式协议和实际投入。",
+      "source": "https://www.cnfin.com/zs-lb/detail/20261209/4506417_1.html"
+    },
+    {
+      "title": "全球黄金ETF录得月度净流出",
+      "body": "据世界黄金协会数据，11月全球黄金ETF净流出16亿美元，持仓减少21吨。",
+      "source": "https://m.cnfin.com/yw-lb/zixun/20261209/4506411_1.html"
+    },
+    {
+      "title": "新华500指数下跌0.43%",
+      "body": "指数低开后午间前走弱，午后有所回升，仍收于前一日之下。",
+      "source": "https://www.cnfin.com/gs-lb/detail/20261209/4506652_1.html"
+    },
+    {
+      "title": "美国众议院通过政府官员证券交易限制法案",
+      "body": "众议院通过法案，后续进程仍需关注。",
+      "source": "https://apnews.com/article/0f800dc2e57cda07fa98c65b73d61bdb"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "2026-12-11-r1",
+  "date": "2026-12-11",
+  "revision": 1,
+  "title": "市场研究晨报｜A股放量反弹，美股普跌",
+  "marketOverview": {
+    "aShare": "12月10日沪深三大指数收涨，两市成交约1.67万亿元。旅游酒店、食品饮料走强，科创板软件服务股活跃，部分芯片股冲高回落。后续关注消费板块能否维持成交，以及科技板块内部的涨跌分化。观察名单使用12月10日收盘；财务评分采用2026年三季报。",
+    "usStock": "美东12月10日，三大股指均显著收跌。同期公布的美国11月总体CPI同比上涨3.7%，核心CPI同比上涨2.9%。总体CPI环比下降，主要受汽油价格下行影响。"
+  },
+  "indices": [
+    {
+      "name": "上证指数",
+      "close": 3652.71,
+      "changePct": 0.49
+    },
+    {
+      "name": "深证成指",
+      "close": 10795.1,
+      "changePct": 1.2
+    },
+    {
+      "name": "创业板指",
+      "close": 2339.31,
+      "changePct": 1.52
+    },
+    {
+      "name": "标普500",
+      "close": 7046.57,
+      "changePct": -2.91
+    },
+    {
+      "name": "道琼斯",
+      "close": 49148.59,
+      "changePct": -3.13
+    },
+    {
+      "name": "纳斯达克",
+      "close": 23334.34,
+      "changePct": -3.03
+    }
+  ],
+  "sections": [
+    {
+      "title": "沪指放量上涨0.49%，消费板块活跃",
+      "body": "沪深成交约1.67万亿元，较上日增加2455亿元。旅游酒店、食品饮料走强，部分芯片股冲高回落。",
+      "source": "https://www.cnfin.com/gs-lb/detail/20261210/4507237_1.html"
+    },
+    {
+      "title": "美国三大股指集体收跌",
+      "body": "标普500跌约2.9%，道指跌约3.1%，纳指跌约3.0%；标普500成分股中约95%下跌。",
+      "source": "https://apnews.com/article/e236400c210bfe20ab0fd642a35c89a8"
+    },
+    {
+      "title": "美国11月CPI同比上涨3.7%",
+      "body": "总体CPI经季调环比下降0.1%，汽油价格环比下降8.6%。核心CPI环比上涨0.2%、同比上涨2.9%。",
+      "source": "https://www.bls.gov/news.release/archives/cpi_12102026.htm"
+    },
+    {
+      "title": "科创综指收涨1.20%",
+      "body": "科创板软件服务股表现相对较强。观察同一交易日科技细分方向的分化。",
+      "source": "https://www.cnfin.com/gs-lb/detail/20261210/4507252_1.html"
+    },
+    {
+      "title": "国家能源局谋划新能源一揽子政策",
+      "body": "在光伏行业年度大会上，相关负责人提及新能源消纳、市场收益和要素保障。工信部表示将持续加强光伏产能调控。",
+      "source": "https://www.cnfin.com/gs-lb/detail/20261210/4507190_1.html"
+    },
+    {
+      "title": "国内国债期货各主力合约上涨",
+      "body": "银行间现券收益率普遍下行约0.5至1个基点。公开市场净投放20亿元，资金利率涨跌不一。",
+      "source": "https://www.cnfin.com/zs-lb/detail/20261210/4507276_1.html"
+    },
+    {
+      "title": "美国单周初请失业金人数增至19.3万",
+      "body": "美国劳工部披露初请人数较上周的18.1万增加1.2万。",
+      "source": "https://apnews.com/article/57c2ce4acca0952c9fe9d0dfcdb2fe07"
+    },
+    {
+      "title": "美国30年期固定按揭利率升至7.23%",
+      "body": "调查均值较前一周的7.21%上升2个基点。",
+      "source": "https://www.freddiemac.com/pmms/pmms_archives"
+    },
+    {
+      "title": "中国加入世贸组织25周年",
+      "body": "新华社梳理中国入世以来参与多边贸易体系、推动数字贸易能力建设及世贸组织改革等议题。",
+      "source": "https://www.kashi.gov.cn/ksdqxzgs/c106690/202612/cff297d043364f84a5da1ed05be55b7a.shtml"
+    },
+    {
+      "title": "博通披露第四财季业绩",
+      "body": "第四财季按美国会计准则计稀释每股收益3.22美元，公司预计下一财季收入约387亿美元。",
+      "source": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm"
+    },
+    {
+      "title": "美国临时拨款案进入参议院程序",
+      "body": "众议院此前以344票对74票通过。美联社报道，参议院拟在周五午夜前完成审议。",
+      "source": "https://apnews.com/article/ca5c089ce4addfb8ec981a7be23ebddd"
+    },
+    {
+      "title": "美国光通信设备企业 Ciena 股价下跌",
+      "body": "美联社报道，Ciena 最新季度利润低于分析师预期，12月10日股价下跌11.6%。",
+      "source": "https://apnews.com/article/2a6a615c765132b891b83eb692974919"
+    }
+  ]
+}

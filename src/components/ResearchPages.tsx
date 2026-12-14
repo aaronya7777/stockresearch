@@ -70,7 +70,7 @@ export function Overview() {
         <dl>
           <div>
             <dt>交易日</dt>
-            <dd>2026-12-10 收盘</dd>
+            <dd>2026-12-11 收盘</dd>
           </div>
           <div>
             <dt>数据状态</dt>
@@ -106,7 +106,7 @@ export function Overview() {
         <p>{latestBrief.marketOverview?.aShare}</p>
         <p>{latestBrief.marketOverview?.usStock}</p>
         <h3>接下来关注什么</h3>
-        <p>12 月 11 日收市后，上证 50、上证 180、科创 50 等指数将调整样本。复盘成分股成交量时，可以将调整生效日前后的交易单独比较。 <a href="https://www.sse.com.cn/market/sseindex/diclosure/c/c_20261127_10839235.shtml" target="_blank" rel="noopener noreferrer">上交所公告</a></p>
+        <p>12 月 11 日收市后，上证 50、上证 180、科创 50 等指数的样本调整已生效。复盘成分股成交量时，可以将调整生效日前后的交易单独比较。 <a href="https://www.sse.com.cn/market/sseindex/diclosure/c/c_20261127_10839235.shtml" target="_blank" rel="noopener noreferrer">上交所公告</a></p>
       </section>
       <section>
         <h2>今日要点</h2>

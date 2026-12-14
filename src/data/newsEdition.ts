@@ -1,101 +1,101 @@
 export default {
-  "date": "2026-12-11",
+  "date": "2026-12-14",
   "items": [
     {
       "category": "A股",
-      "date": "12月10日",
-      "title": "沪指放量上涨0.49%，消费板块活跃",
-      "summary": "沪深成交约1.67万亿元，较上日增加2455亿元。旅游酒店、食品饮料走强，部分芯片股冲高回落。",
+      "date": "12月11日",
+      "title": "A股主要指数低开回升，收盘仍下跌",
+      "summary": "沪指跌0.65%，深证成指跌1.03%，创业板指跌0.96%。家电与零售的表现强于大盘。",
       "source": "新华财经",
-      "url": "https://www.cnfin.com/gs-lb/detail/20261210/4507237_1.html"
+      "url": "https://www.cnfin.com/gs-lb/detail/20261211/4507804_1.html"
     },
     {
       "category": "美股",
-      "date": "12月10日（美东）",
-      "title": "美国三大股指集体收跌",
-      "summary": "标普500跌约2.9%，道指跌约3.1%，纳指跌约3.0%；标普500成分股中约95%下跌。",
-      "source": "美联社",
-      "url": "https://apnews.com/article/e236400c210bfe20ab0fd642a35c89a8"
+      "date": "12月11日（美东）",
+      "title": "美国三大股指涨跌不一",
+      "summary": "标普500上涨0.28%，纳指上涨1.09%，道指下跌0.31%。科技股回升，主要指数走势分化。",
+      "source": "新华财经",
+      "url": "https://m.cnfin.com/yw-lb/zixun/20261212/4508175_1.html"
     },
     {
       "category": "宏观",
-      "date": "12月10日（美东）",
-      "title": "美国11月CPI同比上涨3.7%",
-      "summary": "总体CPI经季调环比下降0.1%，汽油价格环比下降8.6%。核心CPI环比上涨0.2%、同比上涨2.9%。",
-      "source": "美国劳工统计局",
-      "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm"
+      "date": "12月10日",
+      "title": "中央经济工作会议部署明年工作",
+      "summary": "会议提出扩大内需、坚持就业优先，完善资本市场稳市机制，并推动房地产发展新模式基础制度落地。",
+      "source": "新华社（商务部转载）",
+      "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_518cfa59344044b3beb6d41c9a716a13.html"
     },
     {
-      "category": "科技",
-      "date": "12月10日",
-      "title": "科创综指收涨1.20%",
-      "summary": "科创板软件服务股表现相对较强。观察同一交易日科技细分方向的分化。",
-      "source": "新华财经",
-      "url": "https://www.cnfin.com/gs-lb/detail/20261210/4507252_1.html"
-    },
-    {
-      "category": "新能源",
-      "date": "12月10日",
-      "title": "国家能源局谋划新能源一揽子政策",
-      "summary": "在光伏行业年度大会上，相关负责人提及新能源消纳、市场收益和要素保障。工信部表示将持续加强光伏产能调控。",
-      "source": "新华财经",
-      "url": "https://www.cnfin.com/gs-lb/detail/20261210/4507190_1.html"
+      "category": "指数",
+      "date": "12月11日生效",
+      "title": "上证系列指数调整样本",
+      "summary": "上证50、上证180、上证380、科创50等指数样本调整于12月11日收市后生效。复盘成分股时可分开比较调整前后的成交。",
+      "source": "上海证券交易所",
+      "url": "https://www.sse.com.cn/market/sseindex/diclosure/c/c_20261127_10839235.shtml"
     },
     {
       "category": "债市",
-      "date": "12月10日",
-      "title": "国内国债期货各主力合约上涨",
-      "summary": "银行间现券收益率普遍下行约0.5至1个基点。公开市场净投放20亿元，资金利率涨跌不一。",
+      "date": "12月11日",
+      "title": "国债期货主力合约普遍上涨",
+      "summary": "银行间现券收益率多数下行约0.5至1个基点，公开市场净投放115亿元，资金利率涨跌不一。",
       "source": "新华财经",
-      "url": "https://www.cnfin.com/zs-lb/detail/20261210/4507276_1.html"
+      "url": "https://m.cnfin.com/zs-lb/zixun/20261211/4507903_1.html"
     },
     {
-      "category": "就业",
-      "date": "12月10日（美东）",
-      "title": "美国单周初请失业金人数增至19.3万",
-      "summary": "美国劳工部披露初请人数较上周的18.1万增加1.2万。",
+      "category": "农业",
+      "date": "12月11日",
+      "title": "国家统计局公布2026年粮食产量",
+      "summary": "公告公布全国粮食播种面积、单位面积产量和总产量，并根据部分地区小麦实际产量修正夏粮数据。",
+      "source": "国家统计局",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261211_1966059.html"
+    },
+    {
+      "category": "汽车",
+      "date": "12月14日",
+      "title": "23家上市车企11月整车销量环比上升",
+      "summary": "新华财经汇总的A股及港股上市样本企业合计销量约256.41万辆，环比增长2.36%，同比下降1.39%。",
+      "source": "新华财经",
+      "url": "https://www.cnfin.com/gs-lb/detail/20261214/4508333_1.html"
+    },
+    {
+      "category": "医药",
+      "date": "12月11日报道",
+      "title": "复星曜泓与宝济药业达成独家商业化合作",
+      "summary": "双方合作涉及注射用KJ103在中国的商业化。合作公告后可继续跟踪产品的监管与商业进展。",
+      "source": "新华财经",
+      "url": "https://www.cnfin.com/hb-lb/detail/20261211/4507956_1.html"
+    },
+    {
+      "category": "商品",
+      "date": "12月14日报道",
+      "title": "COMEX黄金与白银期货走势分化",
+      "summary": "新华财经早报汇总，黄金期货上涨0.20%至3753.40美元每盎司，白银期货下跌0.99%至43.88美元每盎司。",
+      "source": "新华财经",
+      "url": "https://www.cnfin.com/yw-lb/detail/20261214/4508365_1.html"
+    },
+    {
+      "category": "海外",
+      "date": "12月13日（美东）",
+      "title": "美中高层会面前市场关注科技政策",
+      "summary": "美联社报道双方会面前，美方对发布重大成果的预期较低。后续跟踪会后公开文件与出口政策变化。",
       "source": "美联社",
-      "url": "https://apnews.com/article/57c2ce4acca0952c9fe9d0dfcdb2fe07"
-    },
-    {
-      "category": "房地产",
-      "date": "12月10日（美东）",
-      "title": "美国30年期固定按揭利率升至7.23%",
-      "summary": "调查均值较前一周的7.21%上升2个基点。",
-      "source": "房地美",
-      "url": "https://www.freddiemac.com/pmms/pmms_archives"
-    },
-    {
-      "category": "经贸",
-      "date": "12月10日",
-      "title": "中国加入世贸组织25周年",
-      "summary": "新华社梳理中国入世以来参与多边贸易体系、推动数字贸易能力建设及世贸组织改革等议题。",
-      "source": "新华社（喀什地区行政公署转载）",
-      "url": "https://www.kashi.gov.cn/ksdqxzgs/c106690/202612/cff297d043364f84a5da1ed05be55b7a.shtml"
-    },
-    {
-      "category": "半导体",
-      "date": "12月9日（美东）",
-      "title": "博通披露第四财季业绩",
-      "summary": "第四财季按美国会计准则计稀释每股收益3.22美元，公司预计下一财季收入约387亿美元。",
-      "source": "博通（美国证监会披露）",
-      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm"
-    },
-    {
-      "category": "海外政策",
-      "date": "12月10日（美东）",
-      "title": "美国临时拨款案进入参议院程序",
-      "summary": "众议院此前以344票对74票通过。美联社报道，参议院拟在周五午夜前完成审议。",
-      "source": "美联社",
-      "url": "https://apnews.com/article/ca5c089ce4addfb8ec981a7be23ebddd"
+      "url": "https://apnews.com/article/1b294e807f6d707c04d60dd84d83a0ab"
     },
     {
       "category": "公司",
-      "date": "12月10日（美东）",
-      "title": "美国光通信设备企业 Ciena 股价下跌",
-      "summary": "美联社报道，Ciena 最新季度利润低于分析师预期，12月10日股价下跌11.6%。",
-      "source": "美联社",
-      "url": "https://apnews.com/article/2a6a615c765132b891b83eb692974919"
+      "date": "12月14日报道",
+      "title": "冀中能源及关联方收到立案告知书",
+      "summary": "据公司公告，监管调查涉及涉嫌未按规定披露2025年度关联交易，后续关注公司正式披露。",
+      "source": "新华财经",
+      "url": "https://www.cnfin.com/gs-lb/detail/20261214/4508341_1.html"
+    },
+    {
+      "category": "科技",
+      "date": "12月11日报道",
+      "title": "北京实地光纤网络开展量子通信验证",
+      "summary": "研究团队在北京市实地光纤网络验证长距离多点相干量子通信，实现三处用户之间并行分发密钥。",
+      "source": "新华财经",
+      "url": "https://www.cnfin.com/yw-lb/detail/20261211/4507805_1.html"
     }
   ]
 }

@@ -1,0 +1,104 @@
+{
+  "id": "2026-12-17-r1",
+  "date": "2026-12-17",
+  "revision": 1,
+  "title": "市场研究晨报｜A股收盘分化，美股科技股领涨",
+  "marketOverview": {
+    "aShare": "12月17日沪深主要指数冲高回落，沪指收跌，深证成指、创业板指小幅收涨。沪深京成交约1.36万亿元，较前一交易日减少503亿元。消费电子延续活跃，机器人与网络安全板块走强。本期因采编延后，A股与观察名单采用12月17日收盘，财务评分沿用2026年三季报。",
+    "usStock": "美东12月16日，三大股指集体收高，纳指涨约1.5%，AI相关科技股领涨。同期公布的11月零售与餐饮销售环比大致持平。后续关注科技股涨势能否扩展至其他行业。"
+  },
+  "indices": [
+    {
+      "name": "上证指数",
+      "close": 3616.04,
+      "changePct": -0.17
+    },
+    {
+      "name": "深证成指",
+      "close": 10813.23,
+      "changePct": 0.07
+    },
+    {
+      "name": "创业板指",
+      "close": 2366.47,
+      "changePct": 0.31
+    },
+    {
+      "name": "标普500",
+      "close": 6974.08,
+      "changePct": 1.17
+    },
+    {
+      "name": "道琼斯",
+      "close": 47916.42,
+      "changePct": 0.43
+    },
+    {
+      "name": "纳斯达克",
+      "close": 23448.5,
+      "changePct": 1.48
+    }
+  ],
+  "sections": [
+    {
+      "title": "沪深主要指数冲高回落",
+      "body": "沪指跌0.17%，深证成指涨0.07%，创业板指涨0.31%。消费电子延续活跃，机器人与网络安全板块走强。",
+      "source": "https://www.cnfin.com/yw-lb/detail/20261217/4510397_1.html"
+    },
+    {
+      "title": "美国三大股指集体收涨",
+      "body": "科技股带动主要指数回升，标普500上涨约1.2%，纳指上涨约1.5%，道指上涨约0.4%。",
+      "source": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-06c2cab741b294aee574c10ebe5e6073"
+    },
+    {
+      "title": "国家统计局公布11月经济运行情况",
+      "body": "11月全国城镇调查失业率为5.1%，与10月持平。11月规模以上工业企业出口交货值同比增长18.6%。",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966084.html"
+    },
+    {
+      "title": "上交所提出加强资本市场逆周期调节",
+      "body": "会议部署加强IPO、再融资和融资融券的逆周期调节，积极推动中长期资金入市。",
+      "source": "https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20261216_10841002.shtml"
+    },
+    {
+      "title": "国内国债期货主力合约全线收涨",
+      "body": "银行间现券收益率普遍下行约0.5至1个基点，公开市场单日净投放2090亿元。",
+      "source": "https://m.cnfin.com/yw-lb/zixun/20261217/4510421_1.html"
+    },
+    {
+      "title": "全国碳市场综合价格收于88.86元每吨",
+      "body": "收盘价较上一交易日下降0.57%，日内价格在88.20至89.80元每吨之间。",
+      "source": "https://www.cnfin.com/dz-lb/detail/20261217/4510417_1.html"
+    },
+    {
+      "title": "欧元区12月综合PMI初值回落",
+      "body": "综合PMI初值从11月的51.9降至51.3，为六个月低点，制造业和服务业调查指标均走弱。",
+      "source": "https://www.cnfin.com/hs-lb/detail/20261216/4510079_1.html"
+    },
+    {
+      "title": "英国11月CPI同比上涨3.6%",
+      "body": "同比涨幅与10月持平，11月CPI环比下降0.3%。",
+      "source": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/november2026"
+    },
+    {
+      "title": "美国11月零售与餐饮销售环比大致持平",
+      "body": "经季节及日历因素调整的销售额初值为7487亿美元，同比增长6.2%，数据未按价格调整。",
+      "source": "https://www.census.gov/retail/sales.html?release=CB26-203"
+    },
+    {
+      "title": "前11个月职工医保费收入同比增长6.9%",
+      "body": "同期职工医保缴费人数同比增长1.6%。两项数据分别反映收入和缴费人数。",
+      "source": "https://www.cnfin.com/hg-lb/detail/20261216/4509750_1.html"
+    },
+    {
+      "title": "山东港口原油价格指数回落",
+      "body": "12月16日指数较前一工作日下降2.74%，该指标反映山东港口进口原油远期现货交易行情。",
+      "source": "https://www.cnfin.com/zs-lb/detail/20261217/4510208_1.html"
+    },
+    {
+      "title": "美国启动人工智能经济影响跟踪工作",
+      "body": "美国政府启动一项跟踪计划，监测人工智能对经济及劳动者的影响。",
+      "source": "https://apnews.com/article/3ebbfc0c52330da83ab6a9a2298fa724"
+    }
+  ]
+}
